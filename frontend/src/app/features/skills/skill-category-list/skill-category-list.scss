@@ -52,6 +52,22 @@
   }
 }
 
+.skill-icon-with-image {
+  background: #fffdf9;
+  border: 1px solid var(--color-border);
+
+  &::before {
+    content: none;
+  }
+}
+
+.skill-icon-image {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
 .skill-name {
   font-weight: 600;
   overflow-wrap: anywhere;

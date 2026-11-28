@@ -12,10 +12,15 @@
           <li class="skill-item">
             <span
               class="skill-icon"
+              [class.skill-icon-with-image]="resolveIconPath(skill.iconIdentifier) !== null"
               aria-hidden="true"
               [attr.data-icon]="skill.iconIdentifier"
               [attr.data-monogram]="buildIconMonogram(skill.name)"
-            ></span>
+            >
+              @if (resolveIconPath(skill.iconIdentifier); as iconPath) {
+                <img class="skill-icon-image" [src]="iconPath" alt="" width="24" height="24" loading="lazy" />
+              }
+            </span>
             <span class="skill-name">{{ skill.name }}</span>
           </li>
         }
