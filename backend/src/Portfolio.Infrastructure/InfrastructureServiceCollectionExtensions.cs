@@ -39,6 +39,11 @@ public static class InfrastructureServiceCollectionExtensions
             .AddStandardResilienceHandler(resilienceOptions =>
                 configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
 
+        services.AddHttpClient<IGitHubLanguageApiClient, GitHubLanguageApiClient>(GitHubLanguageApiClient.HttpClientName, ConfigureGitHubHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IGitHubLanguageUsageProvider, CachedGitHubLanguageUsageProvider>();
         services.AddTransient<IGitHubReadmeProvider, CachedGitHubReadmeProvider>();
         services.AddSingleton<IMarkdownRenderer, SanitizedMarkdownRenderer>();
 

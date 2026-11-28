@@ -4,6 +4,8 @@ export const SKILLS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./skills-page/skills-page').then((skillsPageModule) => skillsPageModule.SkillsPage),
+      import('./skills-overview-page/skills-overview-page').then(
+        (skillsOverviewPageModule) => skillsOverviewPageModule.SkillsOverviewPage,
+      ),
   },
 ];

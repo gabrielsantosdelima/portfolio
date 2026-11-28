@@ -12,6 +12,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddTransient<ListPortfolioProjectsUseCase>();
         services.AddTransient<ListPortfolioProjectsWithFeaturedFirstUseCase>();
         services.AddTransient<GetProjectReadmeUseCase>();
+        services.AddTransient<ListLanguageUsageUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
         services.AddTransient<DownloadCurrentResumeUseCase>();
 

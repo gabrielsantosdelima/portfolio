@@ -1,0 +1,11 @@
+<ol class="language-usage-list">
+  @for (languageUsage of languageUsages(); track languageUsage.language) {
+    <li class="language-usage-item">
+      <span class="language-usage-name">{{ languageUsage.language }}</span>
+      <span class="language-usage-percentage">{{ languageUsage.percentage | number: '1.1-1' }}%</span>
+      <span class="language-usage-track" aria-hidden="true">
+        <span class="language-usage-fill" [style.width.%]="languageUsage.percentage"></span>
+      </span>
+    </li>
+  }
+</ol>
