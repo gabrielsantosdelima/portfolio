@@ -1,0 +1,10 @@
+<div class="project-card-skeleton-list" role="status" aria-live="polite" aria-busy="true">
+  <span class="visually-hidden">Loading projects…</span>
+  @for (skeletonCardIndex of skeletonCardIndexes; track skeletonCardIndex) {
+    <div class="project-card-skeleton" data-testid="project-card-skeleton" aria-hidden="true">
+      <div class="skeleton-line skeleton-line-title"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line skeleton-line-short"></div>
+    </div>
+  }
+</div>

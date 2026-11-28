@@ -1,0 +1,50 @@
+using System.Net.Http.Headers;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using Portfolio.Application.Projects;
+using Portfolio.Infrastructure.GitHub;
+
+namespace Portfolio.Infrastructure;
+
+public static class InfrastructureServiceCollectionExtensions
+{
+    private const string GitHubJsonMediaType = "application/vnd.github+json";
+    private const string GitHubApiVersionHeaderName = "X-GitHub-Api-Version";
+    private const string GitHubApiVersion = "2022-11-28";
+    private const string UserAgentProductName = "Portfolio.Api";
+    private const string UserAgentProductVersion = "1.0";
+
+    public static IServiceCollection AddGitHubProjectsInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<GitHubOptions>()
+            .Bind(configuration.GetSection(GitHubOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddHybridCache();
+
+        services.AddHttpClient<IGitHubApiClient, GitHubApiClient>(GitHubApiClient.HttpClientName, ConfigureGitHubHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IGitHubRepositoryProvider, CachedGitHubRepositoryProvider>();
+
+        return services;
+    }
+
+    private static void ConfigureGitHubHttpClient(IServiceProvider serviceProvider, HttpClient httpClient)
+    {
+        var gitHubOptions = serviceProvider.GetRequiredService<IOptions<GitHubOptions>>().Value;
+
+        httpClient.BaseAddress = gitHubOptions.ApiBaseUrl;
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(GitHubJsonMediaType));
+        httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(UserAgentProductName, UserAgentProductVersion));
+        httpClient.DefaultRequestHeaders.Add(GitHubApiVersionHeaderName, GitHubApiVersion);
+
+        if (!string.IsNullOrWhiteSpace(gitHubOptions.AccessToken))
+        {
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", gitHubOptions.AccessToken);
+        }
+    }
+}

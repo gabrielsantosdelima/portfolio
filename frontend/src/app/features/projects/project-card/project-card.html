@@ -1,0 +1,53 @@
+<article class="project-card">
+  <header class="project-card-header">
+    <h2 class="project-card-name">{{ project().name }}</h2>
+    <span class="project-card-stars" [attr.aria-label]="starCountAccessibleLabel()">
+      <span aria-hidden="true">★</span> {{ project().starCount }}
+    </span>
+  </header>
+
+  @if (project().description; as projectDescription) {
+    <p class="project-card-description">{{ projectDescription }}</p>
+  }
+
+  <dl class="project-card-details">
+    @if (project().primaryLanguage; as primaryLanguage) {
+      <div class="project-card-detail">
+        <dt>Language</dt>
+        <dd class="project-card-language">{{ primaryLanguage }}</dd>
+      </div>
+    }
+    <div class="project-card-detail">
+      <dt>Updated</dt>
+      <dd>
+        <time [attr.datetime]="project().lastPushedAt">{{
+          project().lastPushedAt | date: 'mediumDate'
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+
+  @if (project().topics.length > 0) {
+    <ul class="project-card-topics" aria-label="Topics">
+      @for (topic of project().topics; track topic) {
+        <li class="project-card-topic">{{ topic }}</li>
+      }
+    </ul>
+  }
+
+  <footer class="project-card-links">
+    <a
+      class="project-card-link"
+      [href]="project().repositoryUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Repository<span class="visually-hidden"> for {{ project().name }} (opens in a new tab)</span>
+    </a>
+    @if (project().homepageUrl; as homepageUrl) {
+      <a class="project-card-link" [href]="homepageUrl" target="_blank" rel="noopener noreferrer">
+        Live demo<span class="visually-hidden"> of {{ project().name }} (opens in a new tab)</span>
+      </a>
+    }
+  </footer>
+</article>

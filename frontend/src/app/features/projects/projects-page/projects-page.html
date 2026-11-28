@@ -1,0 +1,18 @@
+<section class="projects-page" aria-labelledby="projects-page-heading">
+  <header class="projects-page-header">
+    <h1 id="projects-page-heading" class="projects-page-title">Projects</h1>
+    <p class="projects-page-subtitle">
+      Public repositories from GitHub, most recently updated first.
+    </p>
+  </header>
+
+  @if (isProjectsRequestInProgress()) {
+    <app-project-card-skeleton-list />
+  } @else if (hasProjectsRequestFailed()) {
+    <app-projects-error-state (retryRequested)="retryLoadingProjects()" />
+  } @else if (loadedProjects().length === 0) {
+    <app-projects-empty-state />
+  } @else {
+    <app-project-card-list [projects]="loadedProjects()" />
+  }
+</section>
