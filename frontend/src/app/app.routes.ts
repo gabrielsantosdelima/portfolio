@@ -1,3 +1,12 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'projects' },
+  {
+    path: 'projects',
+    loadChildren: () =>
+      import('./features/projects/routes').then(
+        (projectsRoutesModule) => projectsRoutesModule.PROJECTS_ROUTES,
+      ),
+  },
+];

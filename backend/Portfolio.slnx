@@ -6,6 +6,9 @@
     <Project Path="src/Portfolio.Api/Portfolio.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Portfolio.Domain.UnitTests/Portfolio.Domain.UnitTests.csproj" />
+    <Project Path="tests/Portfolio.Application.UnitTests/Portfolio.Application.UnitTests.csproj" />
+    <Project Path="tests/Portfolio.Infrastructure.UnitTests/Portfolio.Infrastructure.UnitTests.csproj" />
     <Project Path="tests/Portfolio.Api.IntegrationTests/Portfolio.Api.IntegrationTests.csproj" />
   </Folder>
 </Solution>
