@@ -21,6 +21,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: calc(2.25rem + var(--space-3) * 2 + 2px);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -42,23 +43,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: var(--radius-pill);
-  background: var(--color-accent-subtle);
-  color: var(--color-accent-strong);
-  font-size: var(--font-size-small);
-  font-weight: 700;
-
-  &::before {
-    content: attr(data-monogram);
-  }
-}
-
-.skill-icon-with-image {
   background: #fffdf9;
   border: 1px solid var(--color-border);
-
-  &::before {
-    content: none;
-  }
 }
 
 .skill-icon-image {
