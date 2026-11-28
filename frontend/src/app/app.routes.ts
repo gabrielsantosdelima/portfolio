@@ -17,6 +17,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'certifications',
+    loadChildren: () =>
+      import('./features/certifications/routes').then(
+        (certificationsRoutesModule) => certificationsRoutesModule.CERTIFICATIONS_ROUTES,
+      ),
+  },
+  {
     path: 'skills',
     loadChildren: () =>
       import('./features/skills/routes').then(

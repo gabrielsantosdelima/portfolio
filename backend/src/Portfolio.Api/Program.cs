@@ -12,6 +12,7 @@ builder.Services.AddGitHubProjectsInfrastructure(builder.Configuration);
 builder.Services.AddConfiguredSkillsInfrastructure(builder.Configuration);
 builder.Services.AddFileSystemResumeInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileExperienceInfrastructure(builder.Configuration);
+builder.Services.AddJsonFileCertificationInfrastructure(builder.Configuration);
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -34,5 +35,6 @@ app.MapProjectEndpoints();
 app.MapSkillEndpoints();
 app.MapResumeEndpoints();
 app.MapExperienceEndpoints();
+app.MapCertificationEndpoints();
 
 app.Run();

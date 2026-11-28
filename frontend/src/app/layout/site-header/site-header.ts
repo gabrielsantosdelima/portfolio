@@ -18,5 +18,6 @@ export class SiteHeader {
     { label: 'Projects', path: '/projects' },
     { label: 'Skills', path: '/skills' },
     { label: 'Experience', path: '/experience' },
+    { label: 'Certifications', path: '/certifications' },
   ];
 }

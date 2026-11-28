@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "certifications": [
+    {
+      "name": "Certification Title",
+      "issuer": "Issuing Organization",
+      "issuedOn": "2024-06-01",
+      "expiresOn": null,
+      "credentialId": "PLACEHOLDER-0001",
+      "verificationUrl": "https://example.com/verify/placeholder-0001",
+      "badgeImageUrl": null
+    },
+    {
+      "name": "Another Certification Title",
+      "issuer": "Another Issuing Organization",
+      "issuedOn": "2022-09-01",
+      "expiresOn": "2025-09-01",
+      "credentialId": null,
+      "verificationUrl": "https://example.com/verify/placeholder-0002",
+      "badgeImageUrl": null
+    }
+  ]
+}

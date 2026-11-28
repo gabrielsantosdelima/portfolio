@@ -1,0 +1,30 @@
+<section class="page-section" aria-labelledby="certifications-page-heading">
+  <header class="page-section-header">
+    <h1 id="certifications-page-heading" class="page-section-title">Certifications</h1>
+    <p class="page-section-subtitle">Credentials I hold, each one verifiable with its issuer.</p>
+  </header>
+
+  @if (isCertificationsRequestInProgress()) {
+    <div class="certifications-status" role="status" aria-busy="true">
+      <span class="visually-hidden">Loading certifications…</span>
+      <div class="certifications-skeleton-line certifications-skeleton-line-title" aria-hidden="true"></div>
+      <div class="certifications-skeleton-line" aria-hidden="true"></div>
+      <div class="certifications-skeleton-line certifications-skeleton-line-short" aria-hidden="true"></div>
+    </div>
+  } @else if (hasCertificationsRequestFailed()) {
+    <div class="certifications-notice certifications-notice-error" role="alert">
+      <h2 class="certifications-notice-title">Certifications are unavailable</h2>
+      <p>We couldn't load the certifications right now. Please try again in a moment.</p>
+      <button type="button" class="certifications-retry-button" (click)="retryLoadingCertifications()">
+        Try again
+      </button>
+    </div>
+  } @else if (loadedCertifications().length === 0) {
+    <div class="certifications-notice" role="status">
+      <h2 class="certifications-notice-title">No certifications yet</h2>
+      <p>Nothing to show here right now.</p>
+    </div>
+  } @else {
+    <app-certification-list [certifications]="loadedCertifications()" />
+  }
+</section>

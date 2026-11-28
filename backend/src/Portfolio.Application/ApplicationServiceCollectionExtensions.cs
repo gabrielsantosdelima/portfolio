@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Portfolio.Application.Certifications;
 using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
@@ -15,6 +16,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddTransient<GetProjectReadmeUseCase>();
         services.AddTransient<ListLanguageUsageUseCase>();
         services.AddTransient<ListExperienceTimelineUseCase>();
+        services.AddTransient<ListCertificationsUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
         services.AddTransient<DownloadCurrentResumeUseCase>();
 
