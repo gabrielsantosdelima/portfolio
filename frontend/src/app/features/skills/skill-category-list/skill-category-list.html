@@ -1,0 +1,25 @@
+<div class="skill-category-list">
+  @for (skillCategory of skillCategories(); track skillCategory.category) {
+    <section
+      class="skill-category"
+      [attr.aria-labelledby]="'skill-category-' + skillCategory.category"
+    >
+      <h2 class="skill-category-title" [id]="'skill-category-' + skillCategory.category">
+        {{ skillCategory.category }}
+      </h2>
+      <ul class="skill-list">
+        @for (skill of skillCategory.skills; track skill.name) {
+          <li class="skill-item">
+            <span
+              class="skill-icon"
+              aria-hidden="true"
+              [attr.data-icon]="skill.iconIdentifier"
+              [attr.data-monogram]="buildIconMonogram(skill.name)"
+            ></span>
+            <span class="skill-name">{{ skill.name }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>
