@@ -3,12 +3,14 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Portfolio.Application.About;
+using Portfolio.Application.Articles;
 using Portfolio.Application.Certifications;
 using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
 using Portfolio.Infrastructure.About;
+using Portfolio.Infrastructure.Articles;
 using Portfolio.Infrastructure.Certifications;
 using Portfolio.Infrastructure.Experience;
 using Portfolio.Infrastructure.GitHub;
@@ -111,6 +113,24 @@ public static class InfrastructureServiceCollectionExtensions
         return services;
     }
 
+    public static IServiceCollection AddDevToArticlesInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<DevToOptions>()
+            .Bind(configuration.GetSection(DevToOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddHybridCache();
+
+        services.AddHttpClient<IDevToFeedClient, DevToFeedClient>(DevToFeedClient.HttpClientName, ConfigureDevToHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(DevToOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IArticleFeedProvider, CachedArticleFeedProvider>();
+
+        return services;
+    }
+
     public static IServiceCollection AddFileSystemResumeInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<ResumeStorageOptions>()
@@ -121,6 +141,16 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IResumeFileStorage, FileSystemResumeStorage>();
 
         return services;
+    }
+
+    private static void ConfigureDevToHttpClient(IServiceProvider serviceProvider, HttpClient httpClient)
+    {
+        var devToOptions = serviceProvider.GetRequiredService<IOptions<DevToOptions>>().Value;
+
+        httpClient.BaseAddress = devToOptions.FeedBaseUrl;
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/rss+xml"));
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml", 0.9));
+        httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(UserAgentProductName, UserAgentProductVersion));
     }
 
     private static void ConfigureGitHubHttpClient(IServiceProvider serviceProvider, HttpClient httpClient)

@@ -29,6 +29,13 @@ export const routes: Routes = [
       import('./features/about/routes').then((aboutRoutesModule) => aboutRoutesModule.ABOUT_ROUTES),
   },
   {
+    path: 'articles',
+    loadChildren: () =>
+      import('./features/articles/routes').then(
+        (articlesRoutesModule) => articlesRoutesModule.ARTICLES_ROUTES,
+      ),
+  },
+  {
     path: 'skills',
     loadChildren: () =>
       import('./features/skills/routes').then(
