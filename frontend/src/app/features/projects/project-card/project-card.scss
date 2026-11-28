@@ -93,3 +93,16 @@
     outline-offset: 2px;
   }
 }
+
+.project-card-featured {
+  border-color: var(--color-accent-strong);
+}
+
+.project-card-featured-label {
+  margin: 0;
+  color: var(--color-accent-strong);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

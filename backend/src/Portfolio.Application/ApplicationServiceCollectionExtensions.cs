@@ -10,6 +10,7 @@ public static class ApplicationServiceCollectionExtensions
     public static IServiceCollection AddApplicationUseCases(this IServiceCollection services)
     {
         services.AddTransient<ListPortfolioProjectsUseCase>();
+        services.AddTransient<ListPortfolioProjectsWithFeaturedFirstUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
         services.AddTransient<DownloadCurrentResumeUseCase>();
 

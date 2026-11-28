@@ -7,4 +7,5 @@ export interface Project {
   readonly lastPushedAt: string;
   readonly repositoryUrl: string;
   readonly homepageUrl: string | null;
+  readonly isFeatured: boolean;
 }

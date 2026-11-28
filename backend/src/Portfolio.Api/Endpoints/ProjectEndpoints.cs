@@ -14,13 +14,13 @@ public static class ProjectEndpoints
 
         projectsGroup.MapGet(string.Empty, ListPortfolioProjectsAsync)
             .WithName("ListPortfolioProjects")
-            .WithSummary("Lists public, non-fork, non-archived GitHub repositories ordered by last push date, newest first.");
+            .WithSummary("Lists public, non-fork, non-archived GitHub repositories ordered by last push date, newest first, with configured featured repositories pinned at the top.");
 
         return endpoints;
     }
 
     private static async Task<Results<Ok<IReadOnlyList<ProjectDto>>, ProblemHttpResult>> ListPortfolioProjectsAsync(
-        ListPortfolioProjectsUseCase listPortfolioProjectsUseCase,
+        ListPortfolioProjectsWithFeaturedFirstUseCase listPortfolioProjectsUseCase,
         CancellationToken cancellationToken)
     {
         var listProjectsResult = await listPortfolioProjectsUseCase.ExecuteAsync(cancellationToken);

@@ -34,6 +34,13 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddTransient<IGitHubRepositoryProvider, CachedGitHubRepositoryProvider>();
 
+        services.AddOptions<FeaturedProjectsOptions>()
+            .Bind(configuration.GetSection(FeaturedProjectsOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IFeaturedProjectCatalog, ConfiguredFeaturedProjectCatalog>();
+
         return services;
     }
 

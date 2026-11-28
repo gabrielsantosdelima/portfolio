@@ -12,6 +12,8 @@ public sealed record ProjectDto(
     Uri RepositoryUrl,
     Uri? HomepageUrl)
 {
+    public bool IsFeatured { get; init; }
+
     public static ProjectDto FromGitHubRepository(GitHubRepository gitHubRepository) => new(
         gitHubRepository.Name,
         gitHubRepository.Description,

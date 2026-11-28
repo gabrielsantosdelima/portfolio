@@ -10,6 +10,7 @@ export function createProjectTestData(projectOverrides: Partial<Project> = {}): 
     lastPushedAt: '2026-11-20T10:00:00Z',
     repositoryUrl: 'https://github.com/octocat/portfolio',
     homepageUrl: 'https://octocat.dev',
+    isFeatured: false,
     ...projectOverrides,
   };
 }
