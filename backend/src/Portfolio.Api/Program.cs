@@ -13,6 +13,7 @@ builder.Services.AddConfiguredSkillsInfrastructure(builder.Configuration);
 builder.Services.AddFileSystemResumeInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileExperienceInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileCertificationInfrastructure(builder.Configuration);
+builder.Services.AddJsonFileAboutInfrastructure(builder.Configuration);
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -36,5 +37,6 @@ app.MapSkillEndpoints();
 app.MapResumeEndpoints();
 app.MapExperienceEndpoints();
 app.MapCertificationEndpoints();
+app.MapAboutEndpoints();
 
 app.Run();

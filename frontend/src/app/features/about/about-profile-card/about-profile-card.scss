@@ -1,0 +1,47 @@
+.about-profile {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.about-profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-sunken);
+}
+
+.about-profile-text {
+  max-width: var(--layout-reading-max-width);
+}
+
+.about-profile-name {
+  margin: 0;
+  font-size: var(--font-size-heading-1);
+  line-height: 1.1;
+}
+
+.about-profile-headline {
+  margin: var(--space-1) 0 var(--space-6);
+  font-weight: 600;
+}
+
+.about-profile-location {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.about-profile-paragraph {
+  margin: 0 0 var(--space-4);
+  font-size: 1.0625rem;
+}

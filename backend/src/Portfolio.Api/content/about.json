@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Gabriel Lima",
+  "headline": "Software developer",
+  "location": "City, Country",
+  "bioParagraphs": [
+    "Placeholder: replace with two or three sentences about who you are and what you build.",
+    "Placeholder: replace with what you are working on now and what you want to do next."
+  ],
+  "photoPath": "/images/profile-placeholder.svg",
+  "photoAltText": "Placeholder portrait of Gabriel Lima. Replace with a description of the real photo."
+}

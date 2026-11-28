@@ -1,0 +1,81 @@
+.about-status {
+  display: grid;
+  gap: var(--space-8);
+
+  @media (min-width: 48rem) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.about-skeleton-photo {
+  aspect-ratio: 1;
+  max-width: 20rem;
+  border-radius: var(--radius-card);
+  background: var(--color-skeleton);
+  animation: about-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.about-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: var(--layout-reading-max-width);
+}
+
+.about-skeleton-line {
+  height: 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-skeleton);
+  animation: about-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.about-skeleton-line-title {
+  width: 40%;
+  height: 1.5rem;
+}
+
+.about-skeleton-line-short {
+  width: 55%;
+}
+
+@keyframes about-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.about-notice {
+  max-width: var(--layout-reading-max-width);
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-card);
+  background: var(--color-danger-surface);
+
+  p {
+    margin: 0 0 var(--space-4);
+  }
+}
+
+.about-notice-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-heading-2);
+}
+
+.about-retry-button {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-skeleton-photo,
+  .about-skeleton-line {
+    animation: none;
+  }
+}

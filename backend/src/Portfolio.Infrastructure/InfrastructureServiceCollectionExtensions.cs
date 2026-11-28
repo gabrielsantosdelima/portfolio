@@ -2,11 +2,13 @@ using System.Net.Http.Headers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Portfolio.Application.About;
 using Portfolio.Application.Certifications;
 using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
+using Portfolio.Infrastructure.About;
 using Portfolio.Infrastructure.Certifications;
 using Portfolio.Infrastructure.Experience;
 using Portfolio.Infrastructure.GitHub;
@@ -93,6 +95,18 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
 
         services.AddSingleton<ICertificationCatalog, JsonFileCertificationCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddJsonFileAboutInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<AboutDataOptions>()
+            .Bind(configuration.GetSection(AboutDataOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IAboutProfileCatalog, JsonFileAboutProfileCatalog>();
 
         return services;
     }
