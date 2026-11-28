@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Portfolio.Application.Certifications;
 using Portfolio.Application.Common;
 using Portfolio.Domain.Certifications;
+using Portfolio.Infrastructure.Content;
 
 namespace Portfolio.Infrastructure.Certifications;
 
@@ -15,9 +16,11 @@ public sealed partial class JsonFileCertificationCatalog(
 {
     private static readonly JsonSerializerOptions CertificationJsonSerializerOptions = new(JsonSerializerDefaults.Web);
 
-    public async Task<Result<IReadOnlyList<Certification>>> ListAllCertificationsAsync(CancellationToken cancellationToken)
+    public async Task<Result<IReadOnlyList<Certification>>> ListAllCertificationsAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English)
     {
-        var certificationFilePath = Path.GetFullPath(certificationDataOptions.Value.FilePath, hostEnvironment.ContentRootPath);
+        var certificationFilePath = LocalizedContentFilePath.Resolve(
+            Path.GetFullPath(certificationDataOptions.Value.FilePath, hostEnvironment.ContentRootPath),
+            contentLanguage);
 
         try
         {

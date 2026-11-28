@@ -1,0 +1,18 @@
+<div
+  class="language-switcher"
+  role="group"
+  [attr.aria-label]="'language.switcherLabel' | translate"
+>
+  @for (languageOption of languageOptions; track languageOption.language) {
+    <button
+      type="button"
+      class="language-switcher-option"
+      [attr.lang]="languageOption.htmlLang"
+      [attr.aria-label]="languageOption.accessibleLabelKey | translate"
+      [attr.aria-pressed]="languageService.currentLanguage() === languageOption.language"
+      (click)="selectLanguage(languageOption.language)"
+    >
+      {{ languageOption.shortLabel }}
+    </button>
+  }
+</div>

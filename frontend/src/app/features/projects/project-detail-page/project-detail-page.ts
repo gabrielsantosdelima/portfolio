@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ const NOT_FOUND_STATUS_CODE = 404;
 
 @Component({
   selector: 'app-project-detail-page',
-  imports: [ReadmeContent, RouterLink],
+  imports: [ReadmeContent, RouterLink, TranslatePipe],
   templateUrl: './project-detail-page.html',
   styleUrl: './project-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,7 +28,9 @@ export class ProjectDetailPage {
 
   protected readonly isProjectMissing = computed(() => {
     const requestError = this.readmeResource.error();
-    return requestError instanceof HttpErrorResponse && requestError.status === NOT_FOUND_STATUS_CODE;
+    return (
+      requestError instanceof HttpErrorResponse && requestError.status === NOT_FOUND_STATUS_CODE
+    );
   });
 
   protected readonly hasReadmeRequestFailed = computed(

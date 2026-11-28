@@ -5,5 +5,5 @@ namespace Portfolio.Application.About;
 
 public interface IAboutProfileCatalog
 {
-    Task<Result<AboutProfile>> GetProfileAsync(CancellationToken cancellationToken);
+    Task<Result<AboutProfile>> GetProfileAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English);
 }

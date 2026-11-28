@@ -1,10 +1,11 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ResumeDownloadButton } from '../resume-download-button/resume-download-button';
 import { ResumeDownloadService } from '../services/resume-download.service';
 
 @Component({
   selector: 'app-resume-download',
-  imports: [ResumeDownloadButton],
+  imports: [ResumeDownloadButton, TranslatePipe],
   templateUrl: './resume-download.html',
   styleUrl: './resume-download.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,7 @@
 <div class="projects-no-matches">
-  <h2 class="projects-no-matches-title">Nothing matches</h2>
-  <p class="projects-no-matches-message">No project fits that search and those filters.</p>
+  <h2 class="projects-no-matches-title">{{ 'projects.noMatchesTitle' | translate }}</h2>
+  <p class="projects-no-matches-message">{{ 'projects.noMatchesMessage' | translate }}</p>
   <button type="button" class="projects-no-matches-clear-button" (click)="requestClearFilters()">
-    Clear filters
+    {{ 'projects.clearFilters' | translate }}
   </button>
 </div>

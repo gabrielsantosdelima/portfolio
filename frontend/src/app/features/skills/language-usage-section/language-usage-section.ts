@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
@@ -8,7 +9,7 @@ const MAXIMUM_LANGUAGES_SHOWN = 8;
 
 @Component({
   selector: 'app-language-usage-section',
-  imports: [LanguageUsageList],
+  imports: [LanguageUsageList, TranslatePipe],
   templateUrl: './language-usage-section.html',
   styleUrl: './language-usage-section.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,10 +1,16 @@
 <article class="project-card" [class.project-card-featured]="project().isFeatured">
   @if (project().isFeatured) {
-    <p class="project-card-featured-label">Featured</p>
+    <p class="project-card-featured-label">{{ 'projects.featured' | translate }}</p>
   }
   <header class="project-card-header">
     <h2 class="project-card-name">{{ project().name }}</h2>
-    <span class="project-card-stars" [attr.aria-label]="starCountAccessibleLabel()">
+    <span
+      class="project-card-stars"
+      [attr.aria-label]="
+        (project().starCount === 1 ? 'projects.oneStar' : 'projects.manyStars')
+          | translate: { count: project().starCount }
+      "
+    >
       <span aria-hidden="true">★</span> {{ project().starCount }}
     </span>
   </header>
@@ -16,22 +22,22 @@
   <dl class="project-card-details">
     @if (project().primaryLanguage; as primaryLanguage) {
       <div class="project-card-detail">
-        <dt>Language</dt>
+        <dt>{{ 'projects.language' | translate }}</dt>
         <dd class="project-card-language">{{ primaryLanguage }}</dd>
       </div>
     }
     <div class="project-card-detail">
-      <dt>Updated</dt>
+      <dt>{{ 'projects.updated' | translate }}</dt>
       <dd>
         <time [attr.datetime]="project().lastPushedAt">{{
-          project().lastPushedAt | date: 'mediumDate'
+          project().lastPushedAt | localizedDate: 'mediumDate'
         }}</time>
       </dd>
     </div>
   </dl>
 
   @if (project().topics.length > 0) {
-    <ul class="project-card-topics" aria-label="Topics">
+    <ul class="project-card-topics" [attr.aria-label]="'projects.topicsLabel' | translate">
       @for (topic of project().topics; track topic) {
         <li class="project-card-topic">{{ topic }}</li>
       }
@@ -46,11 +52,17 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      Repository<span class="visually-hidden"> for {{ project().name }} (opens in a new tab)</span>
+      {{ 'projects.repository' | translate
+      }}<span class="visually-hidden">
+        {{ 'common.opensInNewTabFor' | translate: { name: project().name } }}</span
+      >
     </a>
     @if (project().homepageUrl; as homepageUrl) {
       <a class="project-card-link" [href]="homepageUrl" target="_blank" rel="noopener noreferrer">
-        Live demo<span class="visually-hidden"> of {{ project().name }} (opens in a new tab)</span>
+        {{ 'projects.liveDemo' | translate
+        }}<span class="visually-hidden">
+          {{ 'common.opensInNewTabOf' | translate: { name: project().name } }}</span
+        >
       </a>
     }
   </footer>

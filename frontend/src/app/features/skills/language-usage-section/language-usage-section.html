@@ -1,18 +1,26 @@
 <section class="language-usage-section" aria-labelledby="language-usage-heading">
-  <h3 id="language-usage-heading" class="language-usage-title">Languages on GitHub</h3>
-  <p class="language-usage-subtitle">Share of code across my public repositories.</p>
+  <h3 id="language-usage-heading" class="language-usage-title">
+    {{ 'skills.languageUsageTitle' | translate }}
+  </h3>
+  <p class="language-usage-subtitle">{{ 'skills.languageUsageSubtitle' | translate }}</p>
 
   @if (isLanguageUsageRequestInProgress()) {
-    <p class="language-usage-note" role="status" aria-busy="true">Loading language usage…</p>
+    <p class="language-usage-note" role="status" aria-busy="true">
+      {{ 'skills.languageUsageLoading' | translate }}
+    </p>
   } @else if (hasLanguageUsageRequestFailed()) {
     <p class="language-usage-note">
-      Language usage is unavailable right now.
-      <button type="button" class="language-usage-retry-button" (click)="retryLoadingLanguageUsage()">
-        Try again
+      {{ 'skills.languageUsageUnavailable' | translate }}
+      <button
+        type="button"
+        class="language-usage-retry-button"
+        (click)="retryLoadingLanguageUsage()"
+      >
+        {{ 'common.tryAgain' | translate }}
       </button>
     </p>
   } @else if (topLanguageUsages().length === 0) {
-    <p class="language-usage-note">No language data yet.</p>
+    <p class="language-usage-note">{{ 'skills.languageUsageEmpty' | translate }}</p>
   } @else {
     <app-language-usage-list [languageUsages]="topLanguageUsages()" />
   }

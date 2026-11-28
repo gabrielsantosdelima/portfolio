@@ -1,20 +1,22 @@
 <div class="experience-timeline">
-  @for (group of experienceGroups(); track group.heading) {
-    <section class="experience-group" [attr.aria-labelledby]="'experience-group-' + group.heading">
-      <h2 class="experience-group-title" [id]="'experience-group-' + group.heading">
-        {{ group.heading }}
+  @for (group of experienceGroups(); track group.kind) {
+    <section class="experience-group" [attr.aria-labelledby]="'experience-group-' + group.kind">
+      <h2 class="experience-group-title" [id]="'experience-group-' + group.kind">
+        {{ group.headingKey | translate }}
       </h2>
       <ol class="experience-entry-list">
         @for (entry of group.entries; track entry.title + entry.organization + entry.startDate) {
           <li class="experience-entry">
             <p class="experience-entry-period">
-              <time [attr.datetime]="entry.startDate">{{ entry.startDate | date: 'MMM y' }}</time>
+              <time [attr.datetime]="entry.startDate">{{
+                entry.startDate | localizedDate: 'MMM y'
+              }}</time>
               <span aria-hidden="true"> – </span>
-              <span class="visually-hidden"> to </span>
+              <span class="visually-hidden"> {{ 'experience.to' | translate }} </span>
               @if (entry.endDate; as endDate) {
-                <time [attr.datetime]="endDate">{{ endDate | date: 'MMM y' }}</time>
+                <time [attr.datetime]="endDate">{{ endDate | localizedDate: 'MMM y' }}</time>
               } @else {
-                <span>Present</span>
+                <span>{{ 'experience.present' | translate }}</span>
               }
             </p>
             <h3 class="experience-entry-title">{{ entry.title }}</h3>

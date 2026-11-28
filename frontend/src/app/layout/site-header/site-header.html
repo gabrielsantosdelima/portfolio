@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-header-brand" routerLink="/">Gabriel Lima</a>
-    <nav aria-label="Main">
+    <nav [attr.aria-label]="'navigation.mainLabel' | translate">
       <ul class="site-header-links">
         @for (navigationEntry of navigationEntries; track navigationEntry.path) {
           <li>
@@ -10,11 +10,14 @@
               [routerLink]="navigationEntry.path"
               routerLinkActive="site-header-link-active"
               ariaCurrentWhenActive="page"
-              >{{ navigationEntry.label }}</a
+              >{{ navigationEntry.labelKey | translate }}</a
             >
           </li>
         }
       </ul>
     </nav>
+    <div class="site-header-controls">
+      <app-language-switcher />
+    </div>
   </div>
 </header>

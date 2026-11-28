@@ -1,8 +1,10 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ProjectFilterCriteria } from '../filtering/project-filter-criteria';
 
 @Component({
   selector: 'app-projects-filter-bar',
+  imports: [TranslatePipe],
   templateUrl: './projects-filter-bar.html',
   styleUrl: './projects-filter-bar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

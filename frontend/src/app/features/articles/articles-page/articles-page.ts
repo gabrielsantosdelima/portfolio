@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
@@ -6,7 +7,7 @@ import { Article } from '../models/article';
 
 @Component({
   selector: 'app-articles-page',
-  imports: [ArticleList],
+  imports: [ArticleList, TranslatePipe],
   templateUrl: './articles-page.html',
   styleUrl: './articles-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

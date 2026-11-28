@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
@@ -9,7 +10,7 @@ import { SkillsSkeleton } from '../skills-skeleton/skills-skeleton';
 
 @Component({
   selector: 'app-skills-page',
-  imports: [SkillCategoryList, SkillsSkeleton, SkillsEmptyState, SkillsErrorState],
+  imports: [SkillCategoryList, SkillsSkeleton, SkillsEmptyState, SkillsErrorState, TranslatePipe],
   templateUrl: './skills-page.html',
   styleUrl: './skills-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

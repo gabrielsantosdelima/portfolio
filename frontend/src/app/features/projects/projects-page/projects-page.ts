@@ -1,6 +1,7 @@
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   collectDistinctLanguages,
   collectDistinctTopics,
@@ -27,6 +28,7 @@ import { ProjectsNoMatches } from '../projects-no-matches/projects-no-matches';
     ProjectsErrorState,
     ProjectsFilterBar,
     ProjectsNoMatches,
+    TranslatePipe,
   ],
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.scss',

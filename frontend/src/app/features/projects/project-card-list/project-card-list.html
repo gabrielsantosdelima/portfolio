@@ -1,4 +1,4 @@
-<ul class="project-card-list" aria-label="Projects">
+<ul class="project-card-list" [attr.aria-label]="'projects.listLabel' | translate">
   @for (project of projects(); track project.repositoryUrl) {
     <li class="project-card-list-item">
       <app-project-card [project]="project">
@@ -8,7 +8,10 @@
           [href]="buildProjectDetailPath(project)"
           (click)="openProjectDetail($event, project)"
         >
-          README<span class="visually-hidden"> of {{ project.name }}</span>
+          {{ 'projects.readme' | translate
+          }}<span class="visually-hidden">
+            {{ 'common.of' | translate: { name: project.name } }}</span
+          >
         </a>
       </app-project-card>
     </li>
