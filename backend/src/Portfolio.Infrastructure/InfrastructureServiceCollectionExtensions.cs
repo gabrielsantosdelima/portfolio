@@ -2,9 +2,11 @@ using System.Net.Http.Headers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
+using Portfolio.Infrastructure.Experience;
 using Portfolio.Infrastructure.GitHub;
 using Portfolio.Infrastructure.Markdown;
 using Portfolio.Infrastructure.Resume;
@@ -65,6 +67,18 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
 
         services.AddSingleton<ISkillCatalog, ConfiguredSkillCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddJsonFileExperienceInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<ExperienceDataOptions>()
+            .Bind(configuration.GetSection(ExperienceDataOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IExperienceCatalog, JsonFileExperienceCatalog>();
 
         return services;
     }

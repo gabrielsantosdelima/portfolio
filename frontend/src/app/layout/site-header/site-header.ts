@@ -17,5 +17,6 @@ export class SiteHeader {
   protected readonly navigationEntries: readonly NavigationEntry[] = [
     { label: 'Projects', path: '/projects' },
     { label: 'Skills', path: '/skills' },
+    { label: 'Experience', path: '/experience' },
   ];
 }

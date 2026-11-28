@@ -1,0 +1,41 @@
+<div class="experience-timeline">
+  @for (group of experienceGroups(); track group.heading) {
+    <section class="experience-group" [attr.aria-labelledby]="'experience-group-' + group.heading">
+      <h2 class="experience-group-title" [id]="'experience-group-' + group.heading">
+        {{ group.heading }}
+      </h2>
+      <ol class="experience-entry-list">
+        @for (entry of group.entries; track entry.title + entry.organization + entry.startDate) {
+          <li class="experience-entry">
+            <p class="experience-entry-period">
+              <time [attr.datetime]="entry.startDate">{{ entry.startDate | date: 'MMM y' }}</time>
+              <span aria-hidden="true"> – </span>
+              <span class="visually-hidden"> to </span>
+              @if (entry.endDate; as endDate) {
+                <time [attr.datetime]="endDate">{{ endDate | date: 'MMM y' }}</time>
+              } @else {
+                <span>Present</span>
+              }
+            </p>
+            <h3 class="experience-entry-title">{{ entry.title }}</h3>
+            <p class="experience-entry-organization">
+              {{ entry.organization }}@if (entry.location; as location) {
+                <span class="experience-entry-location">, {{ location }}</span>
+              }
+            </p>
+            @if (entry.summary; as summary) {
+              <p class="experience-entry-summary">{{ summary }}</p>
+            }
+            @if (entry.highlights.length > 0) {
+              <ul class="experience-entry-highlights">
+                @for (highlight of entry.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</div>

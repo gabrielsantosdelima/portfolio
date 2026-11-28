@@ -10,6 +10,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'experience',
+    loadChildren: () =>
+      import('./features/experience/routes').then(
+        (experienceRoutesModule) => experienceRoutesModule.EXPERIENCE_ROUTES,
+      ),
+  },
+  {
     path: 'skills',
     loadChildren: () =>
       import('./features/skills/routes').then(
