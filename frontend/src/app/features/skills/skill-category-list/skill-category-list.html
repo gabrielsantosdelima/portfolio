@@ -1,5 +1,5 @@
 <div class="skill-category-list">
-  @for (skillCategory of skillCategories(); track skillCategory.category) {
+  @for (skillCategory of orderedSkillCategories(); track skillCategory.category) {
     <section
       class="skill-category"
       [attr.aria-labelledby]="'skill-category-' + skillCategory.category"
