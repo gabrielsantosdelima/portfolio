@@ -3,7 +3,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Portfolio.Application.Projects;
+using Portfolio.Application.Skills;
 using Portfolio.Infrastructure.GitHub;
+using Portfolio.Infrastructure.Skills;
 
 namespace Portfolio.Infrastructure;
 
@@ -29,6 +31,18 @@ public static class InfrastructureServiceCollectionExtensions
                 configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
 
         services.AddTransient<IGitHubRepositoryProvider, CachedGitHubRepositoryProvider>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddConfiguredSkillsInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<SkillsOptions>()
+            .Bind(configuration.GetSection(SkillsOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<ISkillCatalog, ConfiguredSkillCatalog>();
 
         return services;
     }

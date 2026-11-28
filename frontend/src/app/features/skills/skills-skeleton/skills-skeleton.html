@@ -1,0 +1,9 @@
+<div class="skills-skeleton" role="status" aria-live="polite" aria-busy="true">
+  <span class="visually-hidden">Loading skills…</span>
+  @for (skeletonItemIndex of skeletonItemIndexes; track skeletonItemIndex) {
+    <div class="skills-skeleton-item" data-testid="skill-skeleton" aria-hidden="true">
+      <div class="skills-skeleton-icon"></div>
+      <div class="skills-skeleton-line"></div>
+    </div>
+  }
+</div>

@@ -9,4 +9,11 @@ export const routes: Routes = [
         (projectsRoutesModule) => projectsRoutesModule.PROJECTS_ROUTES,
       ),
   },
+  {
+    path: 'skills',
+    loadChildren: () =>
+      import('./features/skills/routes').then(
+        (skillsRoutesModule) => skillsRoutesModule.SKILLS_ROUTES,
+      ),
+  },
 ];

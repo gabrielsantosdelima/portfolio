@@ -1,0 +1,16 @@
+<section class="skills-page" aria-labelledby="skills-page-heading">
+  <header class="skills-page-header">
+    <h1 id="skills-page-heading" class="skills-page-title">Skills</h1>
+    <p class="skills-page-subtitle">The technologies I work with, grouped by area.</p>
+  </header>
+
+  @if (isSkillsRequestInProgress()) {
+    <app-skills-skeleton />
+  } @else if (hasSkillsRequestFailed()) {
+    <app-skills-error-state (retryRequested)="retryLoadingSkills()" />
+  } @else if (loadedSkillCategories().length === 0) {
+    <app-skills-empty-state />
+  } @else {
+    <app-skill-category-list [skillCategories]="loadedSkillCategories()" />
+  }
+</section>

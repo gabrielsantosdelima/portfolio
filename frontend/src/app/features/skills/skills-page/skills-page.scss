@@ -1,0 +1,21 @@
+.skills-page {
+  display: block;
+  max-width: var(--layout-content-max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+.skills-page-header {
+  margin-bottom: var(--space-6);
+}
+
+.skills-page-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-heading-1);
+  line-height: 1.2;
+}
+
+.skills-page-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
