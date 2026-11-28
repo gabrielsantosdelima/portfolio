@@ -35,6 +35,33 @@ export const PORTUGUESE_TRANSLATIONS: Record<TranslationKey, string> = {
   'seo.aboutDescription':
     'Sobre Gabriel Lima, desenvolvedor de software: trajetória, foco e próximos passos.',
 
+  'contact.title': 'Contato',
+  'contact.subtitle': 'Envie uma mensagem e eu respondo por email.',
+  'contact.nameLabel': 'Nome',
+  'contact.emailLabel': 'Email',
+  'contact.messageLabel': 'Mensagem',
+  'contact.send': 'Enviar mensagem',
+  'contact.sending': 'Enviando…',
+  'contact.nameRequired': 'Informe seu nome.',
+  'contact.nameTooLong': 'O nome é muito longo.',
+  'contact.emailRequired': 'Informe seu email.',
+  'contact.emailInvalid': 'Informe um email válido.',
+  'contact.emailTooLong': 'O email é muito longo.',
+  'contact.messageRequired': 'Escreva uma mensagem.',
+  'contact.messageTooShort': 'Escreva pelo menos 10 caracteres.',
+  'contact.messageTooLong': 'A mensagem é muito longa.',
+  'contact.successTitle': 'Mensagem enviada',
+  'contact.successMessage': 'Obrigado pelo contato. Responderei ao seu email em breve.',
+  'contact.sendAnother': 'Enviar outra mensagem',
+  'contact.failureTitle': 'A mensagem não foi enviada',
+  'contact.failureUnavailable': 'O envio não está funcionando agora. Tente novamente em instantes.',
+  'contact.failureRateLimited':
+    'Você já enviou várias mensagens. Aguarde alguns minutos e tente novamente.',
+  'contact.failureInvalid': 'Alguns dados não foram aceitos. Confira os campos e tente novamente.',
+  'navigation.contact': 'Contato',
+  'seo.contactDescription':
+    'Entre em contato com Gabriel Lima, desenvolvedor de software, pelo formulário de contato.',
+
   'footer.socialLinksLabel': 'Redes sociais',
 
   'resume.download': 'Baixar currículo',

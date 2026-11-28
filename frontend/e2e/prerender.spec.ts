@@ -11,6 +11,7 @@ const PRERENDERED_ROUTES = [
   { path: 'certifications', title: 'Certifications | Gabriel Lima', heading: 'Certifications' },
   { path: 'articles', title: 'Articles | Gabriel Lima', heading: 'Articles' },
   { path: 'about', title: 'About | Gabriel Lima', heading: 'About' },
+  { path: 'contact', title: 'Contact | Gabriel Lima', heading: 'Contact' },
 ];
 
 function readPrerenderedHtml(relativePath: string): string {

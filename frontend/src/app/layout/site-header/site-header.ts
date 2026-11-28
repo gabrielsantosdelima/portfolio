@@ -25,5 +25,6 @@ export class SiteHeader {
     { labelKey: 'navigation.certifications', path: '/certifications' },
     { labelKey: 'navigation.articles', path: '/articles' },
     { labelKey: 'navigation.about', path: '/about' },
+    { labelKey: 'navigation.contact', path: '/contact' },
   ];
 }

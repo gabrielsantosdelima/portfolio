@@ -32,6 +32,33 @@ export const ENGLISH_TRANSLATIONS = {
   'seo.aboutDescription':
     'About Gabriel Lima, a software developer: background, focus and what is next.',
 
+  'contact.title': 'Contact',
+  'contact.subtitle': 'Send me a message and I will reply by email.',
+  'contact.nameLabel': 'Name',
+  'contact.emailLabel': 'Email',
+  'contact.messageLabel': 'Message',
+  'contact.send': 'Send message',
+  'contact.sending': 'Sending…',
+  'contact.nameRequired': 'Enter your name.',
+  'contact.nameTooLong': 'The name is too long.',
+  'contact.emailRequired': 'Enter your email address.',
+  'contact.emailInvalid': 'Enter a valid email address.',
+  'contact.emailTooLong': 'The email address is too long.',
+  'contact.messageRequired': 'Write a message.',
+  'contact.messageTooShort': 'Write at least 10 characters.',
+  'contact.messageTooLong': 'The message is too long.',
+  'contact.successTitle': 'Message sent',
+  'contact.successMessage': 'Thanks for reaching out. I will reply to your email soon.',
+  'contact.sendAnother': 'Send another message',
+  'contact.failureTitle': 'The message was not sent',
+  'contact.failureUnavailable': 'Sending is not working right now. Please try again in a moment.',
+  'contact.failureRateLimited':
+    'You have sent several messages already. Please wait a few minutes and try again.',
+  'contact.failureInvalid': 'Some details were not accepted. Check the fields and try again.',
+  'navigation.contact': 'Contact',
+  'seo.contactDescription':
+    'Get in touch with Gabriel Lima, software developer, through the contact form.',
+
   'footer.socialLinksLabel': 'Social links',
 
   'resume.download': 'Download resume',

@@ -42,6 +42,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'contact',
+    data: buildRouteSeoData('navigation.contact', 'seo.contactDescription'),
+    loadChildren: () =>
+      import('./features/contact/routes').then(
+        (contactRoutesModule) => contactRoutesModule.CONTACT_ROUTES,
+      ),
+  },
+  {
     path: 'skills',
     data: buildRouteSeoData('navigation.skills', 'seo.skillsDescription'),
     loadChildren: () =>

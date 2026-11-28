@@ -1,0 +1,24 @@
+<section class="page-section" aria-labelledby="contact-page-heading">
+  <header class="page-section-header">
+    <h1 id="contact-page-heading" class="page-section-title">{{ 'contact.title' | translate }}</h1>
+    <p class="page-section-subtitle">{{ 'contact.subtitle' | translate }}</p>
+  </header>
+
+  @if (submissionStatus() === 'sent') {
+    <div class="contact-notice" role="status">
+      <h2 class="contact-notice-title">{{ 'contact.successTitle' | translate }}</h2>
+      <p>{{ 'contact.successMessage' | translate }}</p>
+      <button type="button" class="contact-notice-button" (click)="startAnotherMessage()">
+        {{ 'contact.sendAnother' | translate }}
+      </button>
+    </div>
+  } @else {
+    @if (submissionStatus() === 'failed') {
+      <div class="contact-notice contact-notice-error" role="alert">
+        <h2 class="contact-notice-title">{{ 'contact.failureTitle' | translate }}</h2>
+        <p>{{ failureMessageKey() | translate }}</p>
+      </div>
+    }
+    <app-contact-form [isSending]="isSending()" (messageSubmitted)="sendMessage($event)" />
+  }
+</section>

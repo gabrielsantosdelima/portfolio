@@ -1,0 +1,33 @@
+.contact-notice {
+  max-width: var(--layout-reading-max-width);
+  margin-bottom: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.contact-notice-error {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-surface);
+}
+
+.contact-notice-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-heading-2);
+}
+
+.contact-notice-button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-accent-subtle);
+  }
+}

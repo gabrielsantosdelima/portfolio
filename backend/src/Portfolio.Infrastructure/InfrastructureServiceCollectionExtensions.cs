@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Portfolio.Application.About;
 using Portfolio.Application.Articles;
 using Portfolio.Application.Certifications;
+using Portfolio.Application.Contact;
 using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
@@ -12,6 +13,7 @@ using Portfolio.Application.Skills;
 using Portfolio.Infrastructure.About;
 using Portfolio.Infrastructure.Articles;
 using Portfolio.Infrastructure.Certifications;
+using Portfolio.Infrastructure.Email;
 using Portfolio.Infrastructure.Experience;
 using Portfolio.Infrastructure.GitHub;
 using Portfolio.Infrastructure.Markdown;
@@ -139,6 +141,23 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
 
         services.AddSingleton<IResumeFileStorage, FileSystemResumeStorage>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddSmtpEmailInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<SmtpEmailOptions>()
+            .Bind(configuration.GetSection(SmtpEmailOptions.ConfigurationSectionName))
+            .ValidateOnStart();
+        services.AddSingleton<IValidateOptions<SmtpEmailOptions>, SmtpEmailOptionsValidator>();
+
+        services.AddSingleton<SmtpEmailSender>();
+        services.AddSingleton<UnconfiguredEmailSender>();
+        services.AddSingleton<IEmailSender>(serviceProvider =>
+            serviceProvider.GetRequiredService<IOptions<SmtpEmailOptions>>().Value.IsConfigured
+                ? serviceProvider.GetRequiredService<SmtpEmailSender>()
+                : serviceProvider.GetRequiredService<UnconfiguredEmailSender>());
 
         return services;
     }

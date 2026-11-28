@@ -23,6 +23,7 @@ public static class ErrorProblemHttpResultExtensions
     {
         ErrorCategory.Unavailable => StatusCodes.Status503ServiceUnavailable,
         ErrorCategory.NotFound => StatusCodes.Status404NotFound,
+        ErrorCategory.Validation => StatusCodes.Status400BadRequest,
         _ => StatusCodes.Status500InternalServerError,
     };
 
@@ -30,6 +31,7 @@ public static class ErrorProblemHttpResultExtensions
     {
         ErrorCategory.Unavailable => "Service unavailable",
         ErrorCategory.NotFound => "Not found",
+        ErrorCategory.Validation => "Invalid request",
         _ => "Unexpected error",
     };
 }

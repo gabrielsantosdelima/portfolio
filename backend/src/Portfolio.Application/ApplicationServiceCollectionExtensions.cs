@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Portfolio.Application.About;
 using Portfolio.Application.Articles;
 using Portfolio.Application.Certifications;
+using Portfolio.Application.Contact;
 using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
@@ -23,6 +24,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddTransient<ListLatestArticlesUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
         services.AddTransient<DownloadCurrentResumeUseCase>();
+        services.AddTransient<SendContactMessageUseCase>();
 
         return services;
     }
