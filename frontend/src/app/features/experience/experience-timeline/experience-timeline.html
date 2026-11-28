@@ -9,12 +9,12 @@
           <li class="experience-entry">
             <p class="experience-entry-period">
               <time [attr.datetime]="entry.startDate">{{
-                entry.startDate | localizedDate: 'MMM y'
+                entry.startDate | localizedDate: group.periodDateFormat
               }}</time>
               <span aria-hidden="true"> – </span>
               <span class="visually-hidden"> {{ 'experience.to' | translate }} </span>
               @if (entry.endDate; as endDate) {
-                <time [attr.datetime]="endDate">{{ endDate | localizedDate: 'MMM y' }}</time>
+                <time [attr.datetime]="endDate">{{ endDate | localizedDate: group.periodDateFormat }}</time>
               } @else {
                 <span>{{ 'experience.present' | translate }}</span>
               }

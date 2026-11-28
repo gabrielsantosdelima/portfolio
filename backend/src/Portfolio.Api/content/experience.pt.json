@@ -3,37 +3,79 @@
   "entries": [
     {
       "kind": "work",
-      "title": "Cargo",
-      "organization": "Nome da Empresa",
-      "location": "Cidade, País",
-      "startDate": "2024-01-01",
+      "title": "Engenheiro de Software",
+      "organization": "Institute of Technology SiDi",
+      "location": "Manaus, Brasil (híbrido)",
+      "startDate": "2026-05-01",
       "endDate": null,
-      "summary": "Texto provisório: substitua por uma ou duas frases sobre a função.",
+      "summary": "Contribuí para a evolução técnica do GTC, plataforma corporativa central da Compal Electronics, uma das maiores fabricantes de eletrônicos do mundo, e fui uma das principais referências para decisões de arquitetura e de negócio dentro da equipe.",
       "highlights": [
-        "Texto provisório: substitua por uma conquista concreta.",
-        "Texto provisório: substitua por outra conquista concreta."
+        "Reestruturei aplicações legadas em .NET Core 3.1 e Angular para uma stack moderna com .NET 10, React, Oracle e MongoDB, usando pipelines assíncronos e cache para reduzir o tempo médio de resposta de 630 ms para 180 ms sob carga de pico.",
+        "Mapeei mais de 15 domínios de negócio centrais para estabelecer padrões de DDD, ajudando a reduzir defeitos em produção e diminuindo em 20% o tempo para implementar novas regras de domínio.",
+        "Reduzi em 50% as inconsistências entre ambientes e encurtei em 40% os ciclos de release ao containerizar os serviços com Docker e padronizar o CI/CD."
       ]
     },
     {
       "kind": "work",
-      "title": "Cargo Anterior",
-      "organization": "Nome da Empresa Anterior",
-      "location": "Cidade, País",
-      "startDate": "2021-03-01",
-      "endDate": "2023-12-01",
-      "summary": "Texto provisório: substitua por uma breve descrição da função anterior.",
+      "title": "Engenheiro de Software",
+      "organization": "Banco do Brasil S.A.",
+      "location": "Brasília, Brasil (híbrido)",
+      "startDate": "2024-06-01",
+      "endDate": "2026-04-01",
+      "summary": "Entreguei aplicações .NET que apoiam as operações do agronegócio e otimizei sistemas críticos de mainframe, atuando tanto na stack interna moderna quanto no núcleo legado em COBOL/DB2.",
       "highlights": [
-        "Texto provisório: substitua por uma conquista concreta."
+        "Desenvolvi uma API REST interna em .NET 8 (C#), com Entity Framework Core sobre SQL Server, para consolidar os dados operacionais do agronegócio, substituindo relatórios exclusivamente em lote por dashboards quase em tempo real para a área de negócio.",
+        "Otimizei processos e rotinas online em COBOL, reduzindo em 30% o tempo de processamento de transações de alto volume, e orientei analistas juniores em ajuste de desempenho e boas práticas de modernização de sistemas legados.",
+        "Facilitei a integração técnica entre as regras do agronegócio e os sistemas centrais, acelerando em 25% a entrega de novas funcionalidades com soluções arquiteturais escaláveis."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Engenheiro de Software Full Stack",
+      "organization": "Ratto Software Ltda.",
+      "location": "Rio de Janeiro, Brasil (remoto)",
+      "startDate": "2022-03-01",
+      "endDate": "2024-05-01",
+      "summary": "Entreguei soluções de ponta a ponta para a Icatu Seguros S.A., uma das maiores seguradoras da América do Sul, conduzindo a modernização de seus sistemas internos.",
+      "highlights": [
+        "Projetei microsserviços orientados a eventos com RabbitMQ e MassTransit, aplicando CQRS, o padrão Outbox e consumidores idempotentes para garantir a consistência eventual entre os domínios de previdência e seguros, mantendo mais de 80% de cobertura de testes.",
+        "Apliquei cache com Redis e limitação de taxa (rate limiting) em APIs de alto volume, reduzindo em 65% a carga sobre o banco de dados e em 50% o tempo de resposta de serviços críticos.",
+        "Projetei e implantei aplicações web de alta disponibilidade com equipes multidisciplinares, acelerando em 40% a entrega de funcionalidades de previdência e mantendo 99,9% de confiabilidade do sistema.",
+        "Containerizei serviços com Docker e os implantei por meio de pipelines de CI/CD no Azure DevOps, reduzindo em 32% o tempo dos ciclos de release e em 28% os incidentes relacionados a ambientes."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Desenvolvedor de Software Full Stack",
+      "organization": "Lampp-IT Solutions",
+      "location": "Manaus, Brasil (remoto)",
+      "startDate": "2021-09-01",
+      "endDate": "2022-02-01",
+      "summary": "Mantive sistemas críticos da SUFRAMA, a autarquia federal que administra a Zona Franca de Manaus, responsável por mais de 80% da receita industrial do Amazonas e por mais de 131 mil empregos, um dos principais motores econômicos da Amazônia Ocidental.",
+      "highlights": [
+        "Desenvolvi e mantive aplicações full stack com .NET Core 3.1, C# e SQL Server no backend e Angular no frontend, apoiando sistemas de um polo industrial responsável por 80% da produção industrial do estado.",
+        "Melhorei em 35% o desempenho do frontend com um design de componentes eficiente e o gerenciamento de estado em Angular e React, resultando em carregamento mais rápido e em uma experiência de uso mais fluida.",
+        "Aumentei em 40% a eficiência de entrega da equipe ao participar ativamente das cerimônias ágeis, reduzindo o lead time de mudanças e cumprindo as metas de sprint de forma consistente."
       ]
     },
     {
       "kind": "education",
-      "title": "Curso ou Graduação",
-      "organization": "Nome da Instituição",
-      "location": "Cidade, País",
-      "startDate": "2017-02-01",
-      "endDate": "2020-12-01",
-      "summary": "Texto provisório: substitua pelo que você estudou.",
+      "title": "Bacharelado em Ciência da Computação",
+      "organization": "Estácio de Sá",
+      "location": "Brasil",
+      "startDate": "2022-01-01",
+      "endDate": "2026-01-01",
+      "summary": null,
+      "highlights": []
+    },
+    {
+      "kind": "education",
+      "title": "Ensino Médio Técnico em Tecnologia da Informação",
+      "organization": "Matias Machline",
+      "location": "Brasil",
+      "startDate": "2018-01-01",
+      "endDate": "2020-01-01",
+      "summary": null,
       "highlights": []
     }
   ]

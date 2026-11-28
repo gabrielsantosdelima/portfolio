@@ -50,6 +50,11 @@ test.describe('experience timeline', () => {
     await expect(workEntry).toContainText('May 2022');
     await expect(workEntry).toContainText('Present');
     await expect(workEntry).toContainText('Shipped the billing rewrite');
+    const educationEntry = page.getByRole('region', { name: 'Education' }).getByRole('listitem').first();
+    await expect(educationEntry).toContainText('2017');
+    await expect(educationEntry).toContainText('2020');
+    await expect(educationEntry).not.toContainText('Feb');
+    await expect(educationEntry).not.toContainText('Dec');
   });
 
   test('shows a friendly error state and recovers after retrying', async ({ page }) => {

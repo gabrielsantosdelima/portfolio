@@ -47,6 +47,23 @@ describe('ExperienceTimeline', () => {
     expect(period?.textContent).toContain('Present');
   });
 
+  it('shows only the years for education entries', async () => {
+    const renderedTimeline = await renderTimeline([
+      createExperienceEntryTestData({
+        kind: 'education',
+        startDate: '2022-01-01',
+        endDate: '2026-01-01',
+        isCurrent: false,
+      }),
+    ]);
+
+    const periodText = renderedTimeline.querySelector('.experience-entry-period')?.textContent;
+
+    expect(periodText).toContain('2022');
+    expect(periodText).toContain('2026');
+    expect(periodText).not.toContain('Jan');
+  });
+
   it('shows start and end dates as machine-readable time elements for a finished entry', async () => {
     const renderedTimeline = await renderTimeline([
       createExperienceEntryTestData({ endDate: '2023-12-01', isCurrent: false }),

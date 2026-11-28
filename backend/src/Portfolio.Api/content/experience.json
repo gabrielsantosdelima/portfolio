@@ -3,37 +3,79 @@
   "entries": [
     {
       "kind": "work",
-      "title": "Job Title",
-      "organization": "Company Name",
-      "location": "City, Country",
-      "startDate": "2024-01-01",
+      "title": "Software Engineer",
+      "organization": "Institute of Technology SiDi",
+      "location": "Manaus, Brazil (Hybrid)",
+      "startDate": "2026-05-01",
       "endDate": null,
-      "summary": "Placeholder: replace with a one or two sentence description of the role.",
+      "summary": "Contributed to the technical evolution of GTC, a core enterprise platform for Compal Electronics, one of the world's largest electronics manufacturers, and served as a key reference for architectural and business decisions within the team.",
       "highlights": [
-        "Placeholder: replace with a concrete achievement.",
-        "Placeholder: replace with another concrete achievement."
+        "Re-engineered legacy .NET Core 3.1 and Angular applications into a modern stack on .NET 10, React, Oracle and MongoDB, using async pipelines and caching to cut the average response time from 630 ms to 180 ms under peak load.",
+        "Mapped 15+ core business domains to establish DDD patterns, helping reduce production defects and cutting the time to implement new domain logic by 20%.",
+        "Reduced environment inconsistencies by 50% and shortened release cycles by 40% by containerizing services with Docker and standardizing CI/CD."
       ]
     },
     {
       "kind": "work",
-      "title": "Previous Job Title",
-      "organization": "Previous Company Name",
-      "location": "City, Country",
-      "startDate": "2021-03-01",
-      "endDate": "2023-12-01",
-      "summary": "Placeholder: replace with a short description of the previous role.",
+      "title": "Software Engineer",
+      "organization": "Banco do Brasil S.A.",
+      "location": "Brasilia, Brazil (Hybrid)",
+      "startDate": "2024-06-01",
+      "endDate": "2026-04-01",
+      "summary": "Delivered .NET applications supporting agribusiness operations and optimized mission-critical mainframe systems, working across both the modern internal stack and the legacy COBOL/DB2 core.",
       "highlights": [
-        "Placeholder: replace with a concrete achievement."
+        "Developed an internal REST API in .NET 8 (C#) with Entity Framework Core over SQL Server to consolidate agribusiness operational data, replacing batch-only reporting with near real-time dashboards for the business team.",
+        "Optimized COBOL online processes and routines, reducing processing time by 30% for high-volume transactions, and mentored junior analysts on performance tuning and legacy modernization best practices.",
+        "Facilitated the technical integration between agribusiness rules and core systems, accelerating the delivery of new features by 25% through scalable architectural solutions."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Full Stack Software Engineer",
+      "organization": "Ratto Software Ltda.",
+      "location": "Rio de Janeiro, Brazil (Remote)",
+      "startDate": "2022-03-01",
+      "endDate": "2024-05-01",
+      "summary": "Provided end-to-end solutions for Icatu Seguros S.A., one of South America's largest insurance companies, driving the modernization of its internal systems.",
+      "highlights": [
+        "Architected event-driven microservices with RabbitMQ and MassTransit, applying CQRS, the Outbox pattern and idempotent consumers to guarantee eventual consistency across pension and insurance domains while sustaining 80%+ test coverage.",
+        "Applied Redis caching and rate limiting to high-volume APIs, reducing database load by 65% and improving response times by 50% for mission-critical services.",
+        "Designed and deployed high-availability web applications with cross-functional teams, accelerating pension feature delivery by 40% while maintaining 99.9% system reliability.",
+        "Containerized services with Docker and deployed them through Azure DevOps CI/CD pipelines, cutting release cycle time by 32% and environment-related incidents by 28%."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Full Stack Software Developer",
+      "organization": "Lampp-IT Solutions",
+      "location": "Manaus, Brazil (Remote)",
+      "startDate": "2021-09-01",
+      "endDate": "2022-02-01",
+      "summary": "Maintained critical systems for SUFRAMA, the federal agency that manages the Manaus Free Trade Zone, an organization responsible for over 80% of the industrial revenue of the state of Amazonas and more than 131,000 jobs, a key economic engine for the Western Amazon.",
+      "highlights": [
+        "Developed and maintained full-stack applications with .NET Core 3.1, C# and SQL Server on the backend and Angular on the frontend, supporting systems for an industrial hub responsible for 80% of the state's industrial output.",
+        "Improved frontend performance by 35% through efficient component design and state management in Angular and React, resulting in faster load times and a smoother user experience.",
+        "Increased team delivery efficiency by 40% by taking an active part in Agile ceremonies, reducing lead time for changes and consistently meeting sprint goals."
       ]
     },
     {
       "kind": "education",
-      "title": "Degree or Course Title",
-      "organization": "School Name",
-      "location": "City, Country",
-      "startDate": "2017-02-01",
-      "endDate": "2020-12-01",
-      "summary": "Placeholder: replace with what you studied.",
+      "title": "Bachelor of Science in Computer Science",
+      "organization": "Estácio de Sá",
+      "location": "Brazil",
+      "startDate": "2022-01-01",
+      "endDate": "2026-01-01",
+      "summary": null,
+      "highlights": []
+    },
+    {
+      "kind": "education",
+      "title": "Technical High School in Information Technology",
+      "organization": "Matias Machline",
+      "location": "Brazil",
+      "startDate": "2018-01-01",
+      "endDate": "2020-01-01",
+      "summary": null,
       "highlights": []
     }
   ]

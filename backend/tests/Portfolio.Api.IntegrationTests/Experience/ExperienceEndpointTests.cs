@@ -68,6 +68,34 @@ public sealed class ExperienceEndpointTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task GetExperience_WithShippedDataFiles_ReturnsTheSameTimelineInBothLanguagesWithoutContactDetails()
+    {
+        using var shippedDataFactory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+        using var httpClient = shippedDataFactory.CreateClient();
+
+        var englishJson = await httpClient.GetStringAsync(ExperienceEndpointPath, TestContext.Current.CancellationToken);
+        var portugueseJson = await httpClient.GetStringAsync($"{ExperienceEndpointPath}?lang=pt", TestContext.Current.CancellationToken);
+
+        var englishEntries = JsonDocument.Parse(englishJson).RootElement.EnumerateArray().ToArray();
+        var portugueseEntries = JsonDocument.Parse(portugueseJson).RootElement.EnumerateArray().ToArray();
+        englishEntries.Length.ShouldBe(6);
+        portugueseEntries.Length.ShouldBe(englishEntries.Length);
+        foreach (var (englishEntry, portugueseEntry) in englishEntries.Zip(portugueseEntries))
+        {
+            portugueseEntry.GetProperty("organization").GetString().ShouldBe(englishEntry.GetProperty("organization").GetString());
+            portugueseEntry.GetProperty("startDate").GetString().ShouldBe(englishEntry.GetProperty("startDate").GetString());
+            portugueseEntry.GetProperty("title").GetString().ShouldNotBe(englishEntry.GetProperty("title").GetString());
+        }
+        foreach (var shippedJson in new[] { englishJson, portugueseJson })
+        {
+            shippedJson.ShouldNotContain("@");
+            shippedJson.ShouldNotContain("Placeholder");
+            shippedJson.ShouldNotContain("provisório");
+        }
+    }
+
+    [Fact]
     public async Task GetExperience_WhenDataFileIsMissing_ReturnsServiceUnavailableProblemDetails()
     {
         using var experienceResponse = await RequestExperienceAsync();
