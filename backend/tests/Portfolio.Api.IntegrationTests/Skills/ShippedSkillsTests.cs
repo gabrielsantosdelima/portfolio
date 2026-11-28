@@ -35,6 +35,10 @@ public sealed class ShippedSkillsTests : IAsyncDisposable
     [InlineData("OpenTelemetry")]
     [InlineData("Scrum")]
     [InlineData("Kanban")]
+    [InlineData("AI-Assisted Development")]
+    [InlineData("Spec-Driven Development")]
+    [InlineData("AI Agents")]
+    [InlineData("Subagents")]
     public async Task GetSkills_ShippedSkillsIncludeTheResumeSkill(string resumeSkillName)
     {
         var shippedSkills = await ReadShippedSkillsAsync();

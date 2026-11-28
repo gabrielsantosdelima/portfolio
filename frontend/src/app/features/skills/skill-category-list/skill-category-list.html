@@ -1,5 +1,5 @@
 <div class="skill-category-list">
-  @for (skillCategory of skillCategories(); track skillCategory.category) {
+  @for (skillCategory of orderedSkillCategories(); track skillCategory.category) {
     <section
       class="skill-category"
       [attr.aria-labelledby]="'skill-category-' + skillCategory.category"
@@ -10,17 +10,11 @@
       <ul class="skill-list">
         @for (skill of skillCategory.skills; track skill.name) {
           <li class="skill-item">
-            <span
-              class="skill-icon"
-              [class.skill-icon-with-image]="resolveIconPath(skill.iconIdentifier) !== null"
-              aria-hidden="true"
-              [attr.data-icon]="skill.iconIdentifier"
-              [attr.data-monogram]="buildIconMonogram(skill.name)"
-            >
-              @if (resolveIconPath(skill.iconIdentifier); as iconPath) {
+            @if (resolveIconPath(skill.iconIdentifier); as iconPath) {
+              <span class="skill-icon" aria-hidden="true" [attr.data-icon]="skill.iconIdentifier">
                 <img class="skill-icon-image" [src]="iconPath" alt="" width="24" height="24" loading="lazy" />
-              }
-            </span>
+              </span>
+            }
             <span class="skill-name">{{ skill.name }}</span>
           </li>
         }

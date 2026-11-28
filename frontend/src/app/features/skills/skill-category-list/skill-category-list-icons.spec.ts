@@ -24,28 +24,25 @@ describe('SkillCategoryList icons', () => {
 
     expect(iconImage?.getAttribute('src')).toBe('/icons/skills/csharp.svg');
     expect(iconImage?.getAttribute('alt')).toBe('');
-    expect(csharpItem.querySelector('.skill-icon-with-image')).not.toBeNull();
+    expect(csharpItem.querySelector('.skill-icon')).not.toBeNull();
   });
 
-  it('falls back to a monogram without an image for a skill with no icon', async () => {
+  it('renders only the name for a skill with no icon', async () => {
     const [dddItem] = await renderSkillItems([['Domain-Driven Design', 'ddd']]);
 
+    expect(dddItem.querySelector('.skill-icon')).toBeNull();
     expect(dddItem.querySelector('img')).toBeNull();
-    expect(dddItem.querySelector('.skill-icon')?.getAttribute('data-monogram')).toBe('DDD');
+    expect(dddItem.children.length).toBe(1);
+    expect(dddItem.querySelector('.skill-name')?.textContent?.trim()).toBe('Domain-Driven Design');
   });
 
-  it('builds initials for multi-word names and two letters for single words', async () => {
+  it('mixes cards with and without icons in the same list', async () => {
     const items = await renderSkillItems([
-      ['Event-Driven Architecture', 'eventdriven'],
+      ['C#', 'csharp'],
       ['Code Review', 'codereview'],
-      ['LINQ', 'linq'],
     ]);
 
-    expect(items.map((item) => item.querySelector('.skill-icon')?.getAttribute('data-monogram'))).toEqual([
-      'EDA',
-      'CR',
-      'LI',
-    ]);
+    expect(items.map((item) => item.querySelector('.skill-icon') !== null)).toEqual([true, false]);
   });
 
   it('resolves ASP.NET Core to the shared .NET icon and unknown identifiers to nothing', () => {

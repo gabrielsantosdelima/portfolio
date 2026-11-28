@@ -7,6 +7,7 @@ import { ExperienceEntry } from '../models/experience-entry';
 interface ExperienceGroup {
   readonly kind: ExperienceEntry['kind'];
   readonly headingKey: TranslationKey;
+  readonly periodDateFormat: string;
   readonly entries: readonly ExperienceEntry[];
 }
 
@@ -25,11 +26,13 @@ export class ExperienceTimeline {
       {
         kind: 'work',
         headingKey: 'experience.workHeading',
+        periodDateFormat: 'MMM y',
         entries: this.experienceEntries().filter((entry) => entry.kind === 'work'),
       },
       {
         kind: 'education',
         headingKey: 'experience.educationHeading',
+        periodDateFormat: 'y',
         entries: this.experienceEntries().filter((entry) => entry.kind === 'education'),
       },
     ];

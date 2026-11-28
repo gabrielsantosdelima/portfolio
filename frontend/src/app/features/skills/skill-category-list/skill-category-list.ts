@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { LanguageService } from '../../../core/i18n/language.service';
 import { SkillCategory } from '../models/skill-category';
 import { resolveSkillIconPath } from '../skill-icon-catalog';
+import { sortSkillsWithIconsFirstThenByName } from '../skill-ordering';
 
 @Component({
   selector: 'app-skill-category-list',
@@ -9,20 +11,21 @@ import { resolveSkillIconPath } from '../skill-icon-catalog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillCategoryList {
+  private readonly languageService = inject(LanguageService);
+
   readonly skillCategories = input.required<readonly SkillCategory[]>();
+
+  protected readonly orderedSkillCategories = computed<readonly SkillCategory[]>(() =>
+    this.skillCategories().map((skillCategory) => ({
+      ...skillCategory,
+      skills: sortSkillsWithIconsFirstThenByName(
+        skillCategory.skills,
+        this.languageService.formattingLocale(),
+      ),
+    })),
+  );
 
   protected resolveIconPath(iconIdentifier: string): string | null {
     return resolveSkillIconPath(iconIdentifier);
-  }
-
-  protected buildIconMonogram(skillName: string): string {
-    const significantWords = skillName.split(/[\s\-/]+/).filter((word) => /^[A-Za-z0-9]/.test(word));
-    if (significantWords.length > 1) {
-      return significantWords
-        .slice(0, 3)
-        .map((word) => word[0].toUpperCase())
-        .join('');
-    }
-    return skillName.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
   }
 }

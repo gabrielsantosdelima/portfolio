@@ -64,6 +64,36 @@ public sealed class AboutEndpointTests : IAsyncDisposable
         profile.GetProperty("photoAltText").GetString().ShouldNotBeNullOrWhiteSpace();
     }
 
+    [Theory]
+    [InlineData("en", "Software Engineer", "Manaus, Brazil", "spec-driven development", "Senior .NET/AI Engineer across LATAM")]
+    [InlineData("pt", "Engenheiro de Software", "Manaus, Brasil", "spec-driven development", "Senior .NET/AI Engineer em toda a América Latina")]
+    public async Task GetAbout_WithShippedDataFiles_ReturnsTheRealHeadlineLocationAndPortrait(
+        string language,
+        string expectedHeadline,
+        string expectedLocation,
+        string expectedAiPractice,
+        string expectedOpportunity)
+    {
+        using var shippedDataFactory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+        using var httpClient = shippedDataFactory.CreateClient();
+
+        var profileJson = await httpClient.GetStringAsync($"{AboutEndpointPath}?lang={language}", TestContext.Current.CancellationToken);
+        var profile = JsonDocument.Parse(profileJson).RootElement;
+
+        profile.GetProperty("headline").GetString().ShouldBe(expectedHeadline);
+        profile.GetProperty("location").GetString().ShouldBe(expectedLocation);
+        profile.GetProperty("photoPath").GetString().ShouldBe("/images/gabriel-lima-portrait.jpg");
+        profile.GetProperty("photoAltText").GetString().ShouldNotBeNull().ShouldContain("Gabriel Lima");
+        profile.GetProperty("bioParagraphs").GetArrayLength().ShouldBe(2);
+        var bioText = string.Join(" ", profile.GetProperty("bioParagraphs").EnumerateArray().Select(paragraph => paragraph.GetString()));
+        bioText.ShouldContain(expectedAiPractice);
+        bioText.ShouldContain(expectedOpportunity);
+        profileJson.ShouldNotContain("@");
+        profileJson.ShouldNotContain("Placeholder");
+        profileJson.ShouldNotContain("provisório");
+    }
+
     [Fact]
     public async Task GetAbout_WhenDataFileIsMissing_ReturnsServiceUnavailableProblemDetails()
     {

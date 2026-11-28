@@ -78,12 +78,6 @@ export const PORTUGUESE_TRANSLATIONS: Record<TranslationKey, string> = {
   'articles.subtitle': 'Últimas publicações do meu feed no dev.to.',
   'articles.listLabel': 'Últimos artigos',
   'articles.tagsLabel': 'Tags',
-  'articles.loading': 'Carregando artigos…',
-  'articles.unavailableTitle': 'Os artigos estão indisponíveis',
-  'articles.unavailableMessage':
-    'Não foi possível carregar os artigos agora. Tente novamente em instantes.',
-  'articles.emptyTitle': 'Nenhum artigo ainda',
-  'articles.emptyMessage': 'Nada foi publicado no dev.to até agora.',
 
   'certifications.title': 'Certificações',
   'certifications.subtitle':

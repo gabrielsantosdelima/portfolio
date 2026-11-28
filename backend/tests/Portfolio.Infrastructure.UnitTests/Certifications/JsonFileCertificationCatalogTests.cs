@@ -56,6 +56,26 @@ public sealed class JsonFileCertificationCatalogTests : IDisposable
     }
 
     [Fact]
+    public async Task ListAllCertificationsAsync_AcceptsACertificationWithoutVerificationUrlAndReadsYearOnlyFlag()
+    {
+        await WriteCertificationFileAsync("""
+            {
+              "certifications": [
+                { "name": "No link", "issuer": "Org", "issuedOn": "2025-09-01", "credentialId": "ID-1", "verificationUrl": null },
+                { "name": "Blank link", "issuer": "Org", "issuedOn": "2024-01-01", "verificationUrl": "  ", "issuedOnYearOnly": true }
+              ]
+            }
+            """);
+
+        var listResult = await CreateCatalog().ListAllCertificationsAsync(TestContext.Current.CancellationToken);
+
+        var certifications = listResult.Value;
+        certifications.Select(certification => certification.VerificationUrl).ShouldBe([null, null]);
+        certifications[0].CredentialId.ShouldBe("ID-1");
+        certifications.Select(certification => certification.IsIssuedOnYearOnly).ShouldBe([false, true]);
+    }
+
+    [Fact]
     public async Task ListAllCertificationsAsync_WhenFileIsMissing_ReturnsUnavailable()
     {
         var listResult = await CreateCatalog().ListAllCertificationsAsync(TestContext.Current.CancellationToken);
@@ -66,7 +86,6 @@ public sealed class JsonFileCertificationCatalogTests : IDisposable
     [Theory]
     [InlineData("not json")]
     [InlineData("""{ "certifications": [ { "issuer": "O", "issuedOn": "2024-01-01", "verificationUrl": "https://a.example" } ] }""")]
-    [InlineData("""{ "certifications": [ { "name": "N", "issuer": "O", "issuedOn": "2024-01-01" } ] }""")]
     [InlineData("""{ "certifications": [ { "name": "N", "issuer": "O", "issuedOn": "2024-01-01", "verificationUrl": "javascript:alert(1)" } ] }""")]
     [InlineData("""{ "certifications": [ { "name": "N", "issuer": "O", "issuedOn": "2024-01-01", "verificationUrl": "/relative/path" } ] }""")]
     [InlineData("""{ "certifications": [ { "name": "N", "issuer": "O", "issuedOn": "2024-01-01", "verificationUrl": "https://a.example", "badgeImageUrl": "ftp://img.example/badge.png" } ] }""")]

@@ -31,7 +31,7 @@ const ICON_IDENTIFIERS_WITH_ASSETS = [
   'playwright',
 ];
 
-test('every known skill icon asset loads and unknown ones fall back to a monogram', async ({
+test('every known skill icon asset loads and skills without an icon render only their name', async ({
   page,
 }) => {
   await page.route('**/api/skills', (route) =>
@@ -75,5 +75,8 @@ test('every known skill icon asset loads and unknown ones fall back to a monogra
   );
 
   expect(brokenIconIdentifiers).toEqual([]);
-  await expect(page.locator('.skill-icon[data-icon="ddd"]')).toHaveAttribute('data-monogram', 'DDD');
+  const iconlessCard = page.getByRole('listitem').filter({ hasText: 'Domain-Driven Design' });
+  await expect(iconlessCard).toBeVisible();
+  await expect(iconlessCard.locator('.skill-icon')).toHaveCount(0);
+  await expect(iconlessCard.locator('img')).toHaveCount(0);
 });

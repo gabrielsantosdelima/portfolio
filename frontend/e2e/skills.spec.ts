@@ -47,12 +47,41 @@ test.describe('skills listing', () => {
 
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Backend', 'Frontend']);
     await expect(page.getByRole('region', { name: 'Backend' }).getByRole('listitem')).toHaveText([
-      'C#',
       'ASP.NET Core',
+      'C#',
     ]);
     await expect(page.getByRole('region', { name: 'Frontend' }).getByRole('listitem')).toHaveText([
       'Angular',
     ]);
+  });
+
+  test('orders skills with icons first, then the rest alphabetically, in English and Portuguese', async ({
+    page,
+  }) => {
+    await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
+      fulfillWithSkillCategories(route, [
+        {
+          category: 'Practices',
+          skills: [
+            { name: 'Scrum', iconIdentifier: 'scrum' },
+            { name: 'Redis', iconIdentifier: 'redis' },
+            { name: 'Álgebra', iconIdentifier: 'algebra' },
+            { name: 'Azure', iconIdentifier: 'azure' },
+            { name: 'Kanban', iconIdentifier: 'kanban' },
+          ],
+        },
+      ]),
+    );
+    const expectedOrder = ['Azure', 'Redis', 'Álgebra', 'Kanban', 'Scrum'];
+    const practicesSkills = page.getByRole('region', { name: 'Practices' }).getByRole('listitem');
+
+    await openSkillsPage(page);
+    await expect(practicesSkills).toHaveText(expectedOrder);
+
+    await page.getByRole('button', { name: 'Português (Brasil)' }).click();
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(practicesSkills).toHaveText(expectedOrder);
   });
 
   test('shows loading skeletons until the skills arrive', async ({ page }) => {

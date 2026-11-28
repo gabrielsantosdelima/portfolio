@@ -36,8 +36,40 @@ describe('SkillCategoryList', () => {
       (iconElement) => iconElement.getAttribute('data-icon'),
     );
 
-    expect(renderedSkillNames).toEqual(['C#', '.NET']);
-    expect(renderedIconIdentifiers).toEqual(['csharp', 'dotnet']);
+    expect(renderedSkillNames).toEqual(['.NET', 'C#']);
+    expect(renderedIconIdentifiers).toEqual(['dotnet', 'csharp']);
+  });
+
+  it('renders icon skills first, then the others, each group alphabetical', async () => {
+    const renderedList = await renderSkillCategoryList([
+      createSkillCategoryTestData({
+        skills: [
+          { name: 'Scrum', iconIdentifier: 'scrum' },
+          { name: 'Redis', iconIdentifier: 'redis' },
+          { name: 'Kanban', iconIdentifier: 'kanban' },
+          { name: 'Azure', iconIdentifier: 'azure' },
+        ],
+      }),
+    ]);
+
+    const renderedSkillNames = Array.from(renderedList.querySelectorAll('.skill-name')).map(
+      (nameElement) => nameElement.textContent?.trim(),
+    );
+
+    expect(renderedSkillNames).toEqual(['Azure', 'Redis', 'Kanban', 'Scrum']);
+  });
+
+  it('keeps the category order while sorting the skills inside each category', async () => {
+    const renderedList = await renderSkillCategoryList([
+      createSkillCategoryTestData({ category: 'Frontend' }),
+      createSkillCategoryTestData({ category: 'Backend' }),
+    ]);
+
+    const renderedCategoryTitles = Array.from(renderedList.querySelectorAll('h2')).map(
+      (titleElement) => titleElement.textContent?.trim(),
+    );
+
+    expect(renderedCategoryTitles).toEqual(['Frontend', 'Backend']);
   });
 
   it('hides decorative icons from assistive technology', async () => {
