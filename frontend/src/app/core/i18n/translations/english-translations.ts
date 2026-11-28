@@ -20,6 +20,18 @@ export const ENGLISH_TRANSLATIONS = {
   'theme.switchToDark': 'Switch to dark theme',
   'theme.switchToLight': 'Switch to light theme',
 
+  'seo.imageAlt': 'Gabriel Lima, software developer',
+  'seo.projectsDescription':
+    'Public GitHub projects by Gabriel Lima, software developer: repositories, languages and READMEs.',
+  'seo.skillsDescription':
+    'The technologies Gabriel Lima works with, grouped by area, plus language usage across GitHub.',
+  'seo.experienceDescription': 'Work and education timeline of Gabriel Lima, software developer.',
+  'seo.certificationsDescription':
+    'Professional certifications held by Gabriel Lima, each verifiable with its issuer.',
+  'seo.articlesDescription': 'Latest articles written by Gabriel Lima on dev.to.',
+  'seo.aboutDescription':
+    'About Gabriel Lima, a software developer: background, focus and what is next.',
+
   'footer.socialLinksLabel': 'Social links',
 
   'resume.download': 'Download resume',

@@ -22,6 +22,19 @@ export const PORTUGUESE_TRANSLATIONS: Record<TranslationKey, string> = {
   'theme.switchToDark': 'Mudar para o tema escuro',
   'theme.switchToLight': 'Mudar para o tema claro',
 
+  'seo.imageAlt': 'Gabriel Lima, desenvolvedor de software',
+  'seo.projectsDescription':
+    'Projetos públicos de Gabriel Lima, desenvolvedor de software, no GitHub: repositórios, linguagens e READMEs.',
+  'seo.skillsDescription':
+    'As tecnologias com que Gabriel Lima trabalha, agrupadas por área, e o uso de linguagens no GitHub.',
+  'seo.experienceDescription':
+    'Linha do tempo de trabalho e formação de Gabriel Lima, desenvolvedor de software.',
+  'seo.certificationsDescription':
+    'Certificações profissionais de Gabriel Lima, todas verificáveis com a instituição emissora.',
+  'seo.articlesDescription': 'Últimos artigos escritos por Gabriel Lima no dev.to.',
+  'seo.aboutDescription':
+    'Sobre Gabriel Lima, desenvolvedor de software: trajetória, foco e próximos passos.',
+
   'footer.socialLinksLabel': 'Redes sociais',
 
   'resume.download': 'Baixar currículo',

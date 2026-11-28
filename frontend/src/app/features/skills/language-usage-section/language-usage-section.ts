@@ -1,7 +1,10 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import {
+  browserOnlyHttpResource,
+  isResourceAwaitingResponse,
+} from '../../../core/http/browser-only-http-resource';
 import { LanguageUsageList } from '../language-usage-list/language-usage-list';
 import { LanguageUsage } from '../models/language-usage';
 
@@ -17,12 +20,12 @@ const MAXIMUM_LANGUAGES_SHOWN = 8;
 export class LanguageUsageSection {
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  protected readonly languageUsageResource = httpResource<readonly LanguageUsage[]>(
+  protected readonly languageUsageResource = browserOnlyHttpResource<readonly LanguageUsage[]>(
     () => `${this.apiBaseUrl}/skills/languages`,
   );
 
   protected readonly isLanguageUsageRequestInProgress = computed(() =>
-    this.languageUsageResource.isLoading(),
+    isResourceAwaitingResponse(this.languageUsageResource),
   );
 
   protected readonly hasLanguageUsageRequestFailed = computed(

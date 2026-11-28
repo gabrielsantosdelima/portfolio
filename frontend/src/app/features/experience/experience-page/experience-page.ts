@@ -1,7 +1,10 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import {
+  browserOnlyHttpResource,
+  isResourceAwaitingResponse,
+} from '../../../core/http/browser-only-http-resource';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ExperienceTimeline } from '../experience-timeline/experience-timeline';
 import { ExperienceEntry } from '../models/experience-entry';
@@ -17,12 +20,12 @@ export class ExperiencePage {
   private readonly apiBaseUrl = inject(API_BASE_URL);
   private readonly languageService = inject(LanguageService);
 
-  protected readonly experienceResource = httpResource<readonly ExperienceEntry[]>(() =>
+  protected readonly experienceResource = browserOnlyHttpResource<readonly ExperienceEntry[]>(() =>
     this.languageService.buildLocalizedContentUrl(`${this.apiBaseUrl}/experience`),
   );
 
   protected readonly isExperienceRequestInProgress = computed(() =>
-    this.experienceResource.isLoading(),
+    isResourceAwaitingResponse(this.experienceResource),
   );
 
   protected readonly hasExperienceRequestFailed = computed(

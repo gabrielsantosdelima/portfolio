@@ -1,7 +1,10 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import {
+  browserOnlyHttpResource,
+  isResourceAwaitingResponse,
+} from '../../../core/http/browser-only-http-resource';
 import { ArticleList } from '../article-list/article-list';
 import { Article } from '../models/article';
 
@@ -15,12 +18,12 @@ import { Article } from '../models/article';
 export class ArticlesPage {
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  protected readonly articlesResource = httpResource<readonly Article[]>(
+  protected readonly articlesResource = browserOnlyHttpResource<readonly Article[]>(
     () => `${this.apiBaseUrl}/articles`,
   );
 
   protected readonly isArticlesRequestInProgress = computed(() =>
-    this.articlesResource.isLoading(),
+    isResourceAwaitingResponse(this.articlesResource),
   );
 
   protected readonly hasArticlesRequestFailed = computed(

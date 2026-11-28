@@ -1,6 +1,9 @@
-import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import {
+  browserOnlyHttpResource,
+  isResourceAwaitingResponse,
+} from '../../../core/http/browser-only-http-resource';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   collectDistinctLanguages,
@@ -37,14 +40,14 @@ import { ProjectsNoMatches } from '../projects-no-matches/projects-no-matches';
 export class ProjectsPage {
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  protected readonly projectsResource = httpResource<readonly Project[]>(
+  protected readonly projectsResource = browserOnlyHttpResource<readonly Project[]>(
     () => `${this.apiBaseUrl}/projects`,
   );
 
   protected readonly filterCriteria = signal<ProjectFilterCriteria>(EMPTY_PROJECT_FILTER_CRITERIA);
 
   protected readonly isProjectsRequestInProgress = computed(() =>
-    this.projectsResource.isLoading(),
+    isResourceAwaitingResponse(this.projectsResource),
   );
 
   protected readonly hasProjectsRequestFailed = computed(
