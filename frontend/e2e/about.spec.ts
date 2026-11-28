@@ -62,3 +62,39 @@ test.describe('about section', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Gabriel Lima' })).toBeVisible();
   });
 });
+
+test.describe('about portrait', () => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`shows the real portrait as a loaded square in the ${colorScheme} theme`, async ({
+      browser,
+    }) => {
+      const context = await browser.newContext({ colorScheme });
+      const page = await context.newPage();
+      await page.route('**/api/about', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            ...STUBBED_ABOUT,
+            headline: 'Software Engineer',
+            location: 'Manaus, Brazil',
+            photoPath: '/images/gabriel-lima-portrait.jpg',
+            photoAltText: 'Portrait of Gabriel Lima, head and shoulders.',
+          }),
+        }),
+      );
+
+      await page.goto('/about');
+
+      const portrait = page.getByRole('img', { name: /Portrait of Gabriel Lima/ });
+      await expect(portrait).toBeVisible();
+      await expect
+        .poll(() => portrait.evaluate((portraitElement) => (portraitElement as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+      const renderedBox = await portrait.boundingBox();
+      expect(Math.abs((renderedBox?.width ?? 0) - (renderedBox?.height ?? 1))).toBeLessThan(1);
+      await expect(page.getByText('Software Engineer · Manaus, Brazil')).toBeVisible();
+      await context.close();
+    });
+  }
+});

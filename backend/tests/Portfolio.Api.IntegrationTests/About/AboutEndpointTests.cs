@@ -64,6 +64,31 @@ public sealed class AboutEndpointTests : IAsyncDisposable
         profile.GetProperty("photoAltText").GetString().ShouldNotBeNullOrWhiteSpace();
     }
 
+    [Theory]
+    [InlineData("en", "Software Engineer", "Manaus, Brazil")]
+    [InlineData("pt", "Engenheiro de Software", "Manaus, Brasil")]
+    public async Task GetAbout_WithShippedDataFiles_ReturnsTheRealHeadlineLocationAndPortrait(
+        string language,
+        string expectedHeadline,
+        string expectedLocation)
+    {
+        using var shippedDataFactory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+        using var httpClient = shippedDataFactory.CreateClient();
+
+        var profileJson = await httpClient.GetStringAsync($"{AboutEndpointPath}?lang={language}", TestContext.Current.CancellationToken);
+        var profile = JsonDocument.Parse(profileJson).RootElement;
+
+        profile.GetProperty("headline").GetString().ShouldBe(expectedHeadline);
+        profile.GetProperty("location").GetString().ShouldBe(expectedLocation);
+        profile.GetProperty("photoPath").GetString().ShouldBe("/images/gabriel-lima-portrait.jpg");
+        profile.GetProperty("photoAltText").GetString().ShouldNotBeNull().ShouldContain("Gabriel Lima");
+        profile.GetProperty("bioParagraphs").GetArrayLength().ShouldBe(2);
+        profileJson.ShouldNotContain("@");
+        profileJson.ShouldNotContain("Placeholder");
+        profileJson.ShouldNotContain("provisório");
+    }
+
     [Fact]
     public async Task GetAbout_WhenDataFileIsMissing_ReturnsServiceUnavailableProblemDetails()
     {
