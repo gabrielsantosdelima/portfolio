@@ -6,6 +6,7 @@ using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
 using Portfolio.Infrastructure.GitHub;
+using Portfolio.Infrastructure.Markdown;
 using Portfolio.Infrastructure.Resume;
 using Portfolio.Infrastructure.Skills;
 
@@ -33,6 +34,13 @@ public static class InfrastructureServiceCollectionExtensions
                 configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
 
         services.AddTransient<IGitHubRepositoryProvider, CachedGitHubRepositoryProvider>();
+
+        services.AddHttpClient<IGitHubReadmeApiClient, GitHubReadmeApiClient>(GitHubReadmeApiClient.HttpClientName, ConfigureGitHubHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IGitHubReadmeProvider, CachedGitHubReadmeProvider>();
+        services.AddSingleton<IMarkdownRenderer, SanitizedMarkdownRenderer>();
 
         services.AddOptions<FeaturedProjectsOptions>()
             .Bind(configuration.GetSection(FeaturedProjectsOptions.ConfigurationSectionName))

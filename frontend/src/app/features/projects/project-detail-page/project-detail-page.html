@@ -1,0 +1,50 @@
+<section class="project-detail-page" aria-labelledby="project-detail-heading">
+  <a class="project-detail-back-link" routerLink="/projects">All projects</a>
+
+  @if (isReadmeRequestInProgress()) {
+    <div class="project-detail-status" role="status" aria-busy="true">
+      <span class="visually-hidden">Loading project…</span>
+      <div class="skeleton-line skeleton-line-title" aria-hidden="true"></div>
+      <div class="skeleton-line" aria-hidden="true"></div>
+      <div class="skeleton-line" aria-hidden="true"></div>
+      <div class="skeleton-line skeleton-line-short" aria-hidden="true"></div>
+    </div>
+  } @else if (isProjectMissing()) {
+    <div class="project-detail-notice" role="status">
+      <h1 id="project-detail-heading" class="project-detail-notice-title">Project not found</h1>
+      <p class="project-detail-notice-message">
+        There is no public project with that name, or it has no README to show.
+      </p>
+    </div>
+  } @else if (hasReadmeRequestFailed()) {
+    <div class="project-detail-notice project-detail-notice-error" role="alert">
+      <h1 id="project-detail-heading" class="project-detail-notice-title">
+        The README is unavailable
+      </h1>
+      <p class="project-detail-notice-message">
+        We couldn't load this project right now. Please try again in a moment.
+      </p>
+      <button type="button" class="project-detail-retry-button" (click)="retryLoadingReadme()">
+        Try again
+      </button>
+    </div>
+  } @else if (loadedProjectReadme(); as projectReadme) {
+    <header class="project-detail-header">
+      <h1 id="project-detail-heading" class="project-detail-title">{{ projectReadme.name }}</h1>
+      @if (projectReadme.description; as projectDescription) {
+        <p class="project-detail-description">{{ projectDescription }}</p>
+      }
+      <p class="project-detail-links">
+        <a [href]="projectReadme.repositoryUrl" target="_blank" rel="noopener noreferrer">
+          Repository<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        @if (projectReadme.homepageUrl; as homepageUrl) {
+          <a [href]="homepageUrl" target="_blank" rel="noopener noreferrer">
+            Live demo<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        }
+      </p>
+    </header>
+    <app-readme-content [readmeHtml]="projectReadme.readmeHtml" />
+  }
+</section>

@@ -39,6 +39,7 @@
   }
 
   <footer class="project-card-links">
+    <ng-content select="[projectCardAction]" />
     <a
       class="project-card-link"
       [href]="project().repositoryUrl"

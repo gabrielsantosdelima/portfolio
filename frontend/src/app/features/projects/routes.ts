@@ -8,4 +8,11 @@ export const PROJECTS_ROUTES: Routes = [
         (projectsPageModule) => projectsPageModule.ProjectsPage,
       ),
   },
+  {
+    path: ':repositoryName',
+    loadComponent: () =>
+      import('./project-detail-page/project-detail-page').then(
+        (projectDetailPageModule) => projectDetailPageModule.ProjectDetailPage,
+      ),
+  },
 ];
