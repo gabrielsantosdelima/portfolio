@@ -1,0 +1,44 @@
+<form
+  class="projects-filter-bar"
+  role="search"
+  aria-label="Filter projects"
+  (submit)="$event.preventDefault()"
+>
+  <div class="projects-filter-field projects-filter-field-search">
+    <label for="projects-search-input">Search</label>
+    <input
+      id="projects-search-input"
+      type="search"
+      autocomplete="off"
+      placeholder="Name or description"
+      [value]="criteria().searchText"
+      (input)="updateSearchText($event)"
+    />
+  </div>
+
+  <div class="projects-filter-field">
+    <label for="projects-language-select">Language</label>
+    <select id="projects-language-select" (change)="updateLanguage($event)">
+      <option value="" [selected]="criteria().language === ''">All languages</option>
+      @for (language of availableLanguages(); track language) {
+        <option [value]="language" [selected]="language === criteria().language">
+          {{ language }}
+        </option>
+      }
+    </select>
+  </div>
+
+  <div class="projects-filter-field">
+    <label for="projects-topic-select">Topic</label>
+    <select id="projects-topic-select" (change)="updateTopic($event)">
+      <option value="" [selected]="criteria().topic === ''">All topics</option>
+      @for (topic of availableTopics(); track topic) {
+        <option [value]="topic" [selected]="topic === criteria().topic">{{ topic }}</option>
+      }
+    </select>
+  </div>
+
+  <p class="projects-filter-count" role="status">
+    {{ resultCount() === 1 ? '1 project' : resultCount() + ' projects' }}
+  </p>
+</form>
