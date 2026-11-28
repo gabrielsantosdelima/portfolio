@@ -1,5 +1,5 @@
 <ul class="certification-list" [attr.aria-label]="'certifications.listLabel' | translate">
-  @for (certification of certifications(); track certification.verificationUrl) {
+  @for (certification of certifications(); track certification.name) {
     <li class="certification-item">
       <article class="certification-card">
         @if (certification.badgeImageUrl; as badgeImageUrl) {
@@ -22,7 +22,7 @@
           <p class="certification-dates">
             {{ 'certifications.issued' | translate }}
             <time [attr.datetime]="certification.issuedOn">{{
-              certification.issuedOn | localizedDate: 'MMM y'
+              certification.issuedOn | localizedDate: (certification.isIssuedOnYearOnly ? 'y' : 'MMM y')
             }}</time>
             @if (certification.expiresOn; as expiresOn) {
               <span aria-hidden="true"> · </span>
@@ -38,17 +38,19 @@
               {{ 'certifications.credentialId' | translate }} {{ credentialId }}
             </p>
           }
-          <a
-            class="certification-verification-link"
-            [href]="certification.verificationUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ 'certifications.verify' | translate
-            }}<span class="visually-hidden">
-              {{ 'common.opensInNewTabFor' | translate: { name: certification.name } }}</span
+          @if (certification.verificationUrl; as verificationUrl) {
+            <a
+              class="certification-verification-link"
+              [href]="verificationUrl"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-          </a>
+              {{ 'certifications.verify' | translate
+              }}<span class="visually-hidden">
+                {{ 'common.opensInNewTabFor' | translate: { name: certification.name } }}</span
+              >
+            </a>
+          }
         </div>
       </article>
     </li>

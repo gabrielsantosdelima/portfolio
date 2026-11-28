@@ -11,7 +11,8 @@ public sealed record CertificationDocumentEntry(
     DateOnly? ExpiresOn,
     string? CredentialId,
     string? VerificationUrl,
-    string? BadgeImageUrl)
+    string? BadgeImageUrl,
+    bool IssuedOnYearOnly = false)
 {
     public Certification ToCertification() => new(
         RequireText(Name, nameof(Name)),
@@ -19,8 +20,9 @@ public sealed record CertificationDocumentEntry(
         IssuedOn,
         ExpiresOn,
         NullIfBlank(CredentialId),
-        RequireWebUrl(VerificationUrl, nameof(VerificationUrl)),
-        NullIfBlank(BadgeImageUrl) is null ? null : RequireWebUrl(BadgeImageUrl, nameof(BadgeImageUrl)));
+        NullIfBlank(VerificationUrl) is null ? null : RequireWebUrl(VerificationUrl, nameof(VerificationUrl)),
+        NullIfBlank(BadgeImageUrl) is null ? null : RequireWebUrl(BadgeImageUrl, nameof(BadgeImageUrl)),
+        IssuedOnYearOnly);
 
     private static string RequireText(string? text, string fieldName) =>
         string.IsNullOrWhiteSpace(text)

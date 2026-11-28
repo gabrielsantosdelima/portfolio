@@ -2,21 +2,32 @@
   "version": 1,
   "certifications": [
     {
-      "name": "Certification Title",
-      "issuer": "Issuing Organization",
-      "issuedOn": "2024-06-01",
+      "name": "Cambridge English Proficiency - C1 Level",
+      "issuer": "Exchange Solucoes em Idiomas",
+      "issuedOn": "2025-09-01",
       "expiresOn": null,
-      "credentialId": "PLACEHOLDER-0001",
-      "verificationUrl": "https://example.com/verify/placeholder-0001",
+      "credentialId": "BR45113082003",
+      "verificationUrl": null,
       "badgeImageUrl": null
     },
     {
-      "name": "Another Certification Title",
-      "issuer": "Another Issuing Organization",
-      "issuedOn": "2022-09-01",
-      "expiresOn": "2025-09-01",
+      "name": "Microservices Certification",
+      "issuer": "UniBB & Alura",
+      "issuedOn": "2024-01-01",
+      "issuedOnYearOnly": true,
+      "expiresOn": null,
       "credentialId": null,
-      "verificationUrl": "https://example.com/verify/placeholder-0002",
+      "verificationUrl": "https://unibb.alura.com.br/certificate/50dd9d6e-7dc8-4229-b59c-c2be494fbbc3",
+      "badgeImageUrl": null
+    },
+    {
+      "name": "COBOL Programming Certification",
+      "issuer": "UniBB & Alura",
+      "issuedOn": "2024-01-01",
+      "issuedOnYearOnly": true,
+      "expiresOn": null,
+      "credentialId": null,
+      "verificationUrl": "https://unibb.alura.com.br/certificate/d2fda63a-c517-4b7f-9bd9-bbcc29c74c26",
       "badgeImageUrl": null
     }
   ]

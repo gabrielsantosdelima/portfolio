@@ -7,6 +7,7 @@ export function createCertificationTestData(
     name: 'Cloud Fundamentals',
     issuer: 'Cloud Org',
     issuedOn: '2024-06-01',
+    isIssuedOnYearOnly: false,
     expiresOn: null,
     isExpired: false,
     credentialId: 'ABC-123',

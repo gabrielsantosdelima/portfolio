@@ -16,7 +16,7 @@ export class CertificationList {
   protected buildIssuerMonogram(issuer: string): string {
     return issuer
       .split(/\s+/)
-      .filter((word) => word.length > 0)
+      .filter((word) => /^[A-Za-z0-9]/.test(word))
       .slice(0, 2)
       .map((word) => word[0].toUpperCase())
       .join('');

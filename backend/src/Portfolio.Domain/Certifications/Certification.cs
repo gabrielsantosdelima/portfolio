@@ -6,8 +6,9 @@ public sealed record Certification(
     DateOnly IssuedOn,
     DateOnly? ExpiresOn,
     string? CredentialId,
-    Uri VerificationUrl,
-    Uri? BadgeImageUrl)
+    Uri? VerificationUrl,
+    Uri? BadgeImageUrl,
+    bool IsIssuedOnYearOnly = false)
 {
     public bool IsExpiredOn(DateOnly referenceDate) => ExpiresOn is not null && ExpiresOn < referenceDate;
 }

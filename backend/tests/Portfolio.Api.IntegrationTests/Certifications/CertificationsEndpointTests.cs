@@ -66,6 +66,39 @@ public sealed class CertificationsEndpointTests : IAsyncDisposable
         certifications.GetArrayLength().ShouldBeGreaterThan(0);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("?lang=pt")]
+    public async Task GetCertifications_WithShippedDataFiles_ReturnsTheThreeRealCertificationsNewestFirst(string languageQuery)
+    {
+        using var shippedDataFactory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+        using var httpClient = shippedDataFactory.CreateClient();
+
+        var certifications = (await httpClient.GetFromJsonAsync<JsonElement>($"{CertificationsEndpointPath}{languageQuery}", TestContext.Current.CancellationToken))
+            .EnumerateArray().ToArray();
+
+        certifications.Select(certification => certification.GetProperty("name").GetString()).ShouldBe(
+        [
+            "Cambridge English Proficiency - C1 Level",
+            "COBOL Programming Certification",
+            "Microservices Certification",
+        ]);
+        var cambridge = certifications[0];
+        cambridge.GetProperty("issuer").GetString().ShouldBe("Exchange Solucoes em Idiomas");
+        cambridge.GetProperty("issuedOn").GetString().ShouldBe("2025-09-01");
+        cambridge.GetProperty("isIssuedOnYearOnly").GetBoolean().ShouldBeFalse();
+        cambridge.GetProperty("credentialId").GetString().ShouldBe("BR45113082003");
+        cambridge.GetProperty("verificationUrl").ValueKind.ShouldBe(JsonValueKind.Null);
+        certifications.Skip(1).Select(certification => certification.GetProperty("verificationUrl").GetString()).ShouldBe(
+        [
+            "https://unibb.alura.com.br/certificate/d2fda63a-c517-4b7f-9bd9-bbcc29c74c26",
+            "https://unibb.alura.com.br/certificate/50dd9d6e-7dc8-4229-b59c-c2be494fbbc3",
+        ]);
+        certifications.Skip(1).ShouldAllBe(certification => certification.GetProperty("isIssuedOnYearOnly").GetBoolean());
+        certifications.Skip(1).ShouldAllBe(certification => certification.GetProperty("issuer").GetString() == "UniBB & Alura");
+    }
+
     [Fact]
     public async Task GetCertifications_WhenDataFileIsMissing_ReturnsServiceUnavailableProblemDetails()
     {

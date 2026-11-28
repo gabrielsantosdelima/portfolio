@@ -57,6 +57,36 @@ describe('CertificationList', () => {
     );
   });
 
+  it('shows the credential id as plain text and no link when there is no verification url', async () => {
+    const renderedList = await renderList([
+      createCertificationTestData({ credentialId: 'BR45113082003', verificationUrl: null }),
+    ]);
+
+    expect(renderedList.querySelector('.certification-credential')?.textContent).toContain(
+      'Credential ID BR45113082003',
+    );
+    expect(renderedList.querySelector('a')).toBeNull();
+  });
+
+  it('shows only the year when the issue month is unknown', async () => {
+    const renderedList = await renderList([
+      createCertificationTestData({ issuedOn: '2024-01-01', isIssuedOnYearOnly: true }),
+    ]);
+
+    const dateLine = renderedList.querySelector('.certification-dates')?.textContent;
+
+    expect(dateLine).toContain('2024');
+    expect(dateLine).not.toContain('Jan');
+  });
+
+  it('builds the issuer monogram from words and ignores symbols', async () => {
+    const renderedList = await renderList([createCertificationTestData({ issuer: 'UniBB & Alura' })]);
+
+    expect(renderedList.querySelector('.certification-badge-monogram')?.textContent?.trim()).toBe(
+      'UA',
+    );
+  });
+
   it('labels an expired certification as expired and a valid one as expiring', async () => {
     const renderedList = await renderList([
       createCertificationTestData({ expiresOn: '2022-01-01', isExpired: true }),
