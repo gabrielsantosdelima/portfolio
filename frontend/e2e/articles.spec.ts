@@ -49,7 +49,7 @@ test.describe('articles feed', () => {
     await expect(firstArticleLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  test('shows loading skeletons until the articles arrive', async ({ page }) => {
+  test('does not flash the Articles link while the request is pending', async ({ page }) => {
     let releaseArticlesResponse: () => void = () => undefined;
     const articlesResponseReleased = new Promise<void>((resolve) => {
       releaseArticlesResponse = resolve;
@@ -62,45 +62,46 @@ test.describe('articles feed', () => {
         body: JSON.stringify(STUBBED_ARTICLES),
       });
     });
+    await page.goto('/skills');
+    const mainNavigation = page.getByRole('navigation', { name: 'Main' });
 
-    await page.goto('/articles');
-
-    await expect(page.getByRole('status').filter({ hasText: 'Loading articles' })).toBeAttached();
+    await expect(mainNavigation.getByRole('link', { name: 'Skills' })).toBeVisible();
+    await expect(mainNavigation.getByRole('link', { name: 'Articles' })).toHaveCount(0);
 
     releaseArticlesResponse();
 
-    await expect(page.getByRole('article')).toHaveCount(2);
+    await expect(mainNavigation.getByRole('link', { name: 'Articles' })).toBeVisible();
   });
 
-  test('shows the empty state when the feed has no articles', async ({ page }) => {
+  test('omits the Articles link and redirects home when the feed is empty', async ({ page }) => {
     await page.route('**/api/articles', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
 
     await page.goto('/articles');
 
-    await expect(page.getByRole('heading', { name: 'No articles yet' })).toBeVisible();
+    await expect(page).not.toHaveURL(/\/articles$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Articles' })).toHaveCount(0);
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Articles' }),
+    ).toHaveCount(0);
+    await expect(page.getByRole('alert').filter({ hasText: 'Articles' })).toHaveCount(0);
   });
 
-  test('shows a friendly error state and recovers after retrying', async ({ page }) => {
-    let numberOfRequests = 0;
-    await page.route('**/api/articles', (route) => {
-      numberOfRequests += 1;
-      return numberOfRequests === 1
-        ? route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{}' })
-        : route.fulfill({
-            status: 200,
-            contentType: 'application/json',
-            body: JSON.stringify(STUBBED_ARTICLES),
-          });
-    });
+  test('omits the Articles link and redirects home when the request fails', async ({ page }) => {
+    await page.route('**/api/articles', (route) =>
+      route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{}' }),
+    );
 
     await page.goto('/articles');
 
-    const errorAlert = page.getByRole('alert');
-    await expect(errorAlert).toContainText('Articles are unavailable');
-    await errorAlert.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByRole('alert')).toHaveCount(0);
-    await expect(page.getByRole('article')).toHaveCount(2);
+    await expect(page).not.toHaveURL(/\/articles$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Articles' })).toHaveCount(0);
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Articles' }),
+    ).toHaveCount(0);
   });
 });

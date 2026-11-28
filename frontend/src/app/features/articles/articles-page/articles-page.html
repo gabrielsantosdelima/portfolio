@@ -6,31 +6,5 @@
     <p class="page-section-subtitle">{{ 'articles.subtitle' | translate }}</p>
   </header>
 
-  @if (isArticlesRequestInProgress()) {
-    <div class="articles-status" role="status" aria-busy="true">
-      <span class="visually-hidden">{{ 'articles.loading' | translate }}</span>
-      @for (skeletonIndex of [0, 1, 2]; track skeletonIndex) {
-        <div class="articles-skeleton-card" aria-hidden="true">
-          <div class="articles-skeleton-line articles-skeleton-line-short"></div>
-          <div class="articles-skeleton-line articles-skeleton-line-title"></div>
-          <div class="articles-skeleton-line"></div>
-        </div>
-      }
-    </div>
-  } @else if (hasArticlesRequestFailed()) {
-    <div class="articles-notice articles-notice-error" role="alert">
-      <h2 class="articles-notice-title">{{ 'articles.unavailableTitle' | translate }}</h2>
-      <p>{{ 'articles.unavailableMessage' | translate }}</p>
-      <button type="button" class="articles-retry-button" (click)="retryLoadingArticles()">
-        {{ 'common.tryAgain' | translate }}
-      </button>
-    </div>
-  } @else if (loadedArticles().length === 0) {
-    <div class="articles-notice" role="status">
-      <h2 class="articles-notice-title">{{ 'articles.emptyTitle' | translate }}</h2>
-      <p>{{ 'articles.emptyMessage' | translate }}</p>
-    </div>
-  } @else {
-    <app-article-list [articles]="loadedArticles()" />
-  }
+  <app-article-list [articles]="articlesAvailability.availableArticles()" />
 </section>

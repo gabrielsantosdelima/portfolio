@@ -75,12 +75,6 @@ export const ENGLISH_TRANSLATIONS = {
   'articles.subtitle': 'Latest posts from my dev.to feed.',
   'articles.listLabel': 'Latest articles',
   'articles.tagsLabel': 'Tags',
-  'articles.loading': 'Loading articles…',
-  'articles.unavailableTitle': 'Articles are unavailable',
-  'articles.unavailableMessage':
-    "We couldn't load the articles right now. Please try again in a moment.",
-  'articles.emptyTitle': 'No articles yet',
-  'articles.emptyMessage': 'Nothing has been published on dev.to so far.',
 
   'certifications.title': 'Certifications',
   'certifications.subtitle': 'Credentials I hold, each one verifiable with its issuer.',
