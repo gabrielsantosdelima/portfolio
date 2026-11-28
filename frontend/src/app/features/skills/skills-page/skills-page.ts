@@ -1,6 +1,10 @@
-import { httpResource } from '@angular/common/http';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { API_BASE_URL } from '../../../core/config/api-base-url.token';
+import {
+  browserOnlyHttpResource,
+  isResourceAwaitingResponse,
+} from '../../../core/http/browser-only-http-resource';
 import { SkillCategory } from '../models/skill-category';
 import { SkillCategoryList } from '../skill-category-list/skill-category-list';
 import { SkillsEmptyState } from '../skills-empty-state/skills-empty-state';
@@ -9,7 +13,7 @@ import { SkillsSkeleton } from '../skills-skeleton/skills-skeleton';
 
 @Component({
   selector: 'app-skills-page',
-  imports: [SkillCategoryList, SkillsSkeleton, SkillsEmptyState, SkillsErrorState],
+  imports: [SkillCategoryList, SkillsSkeleton, SkillsEmptyState, SkillsErrorState, TranslatePipe],
   templateUrl: './skills-page.html',
   styleUrl: './skills-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,11 +21,13 @@ import { SkillsSkeleton } from '../skills-skeleton/skills-skeleton';
 export class SkillsPage {
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  protected readonly skillsResource = httpResource<readonly SkillCategory[]>(
+  protected readonly skillsResource = browserOnlyHttpResource<readonly SkillCategory[]>(
     () => `${this.apiBaseUrl}/skills`,
   );
 
-  protected readonly isSkillsRequestInProgress = computed(() => this.skillsResource.isLoading());
+  protected readonly isSkillsRequestInProgress = computed(() =>
+    isResourceAwaitingResponse(this.skillsResource),
+  );
 
   protected readonly hasSkillsRequestFailed = computed(
     () => this.skillsResource.status() === 'error',

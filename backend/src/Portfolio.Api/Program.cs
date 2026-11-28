@@ -1,5 +1,6 @@
 using Portfolio.Api.Configuration;
 using Portfolio.Api.Endpoints;
+using Portfolio.Api.Http;
 using Portfolio.Application;
 using Portfolio.Infrastructure;
 
@@ -15,6 +16,9 @@ builder.Services.AddJsonFileExperienceInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileCertificationInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileAboutInfrastructure(builder.Configuration);
 builder.Services.AddDevToArticlesInfrastructure(builder.Configuration);
+builder.Services.AddSmtpEmailInfrastructure(builder.Configuration);
+builder.Services.AddContactRateLimiting(builder.Configuration);
+builder.Services.AddExceptionHandler<BadHttpRequestExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -22,6 +26,7 @@ builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -32,6 +37,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors(FrontendCorsServiceCollectionExtensions.FrontendCorsPolicyName);
+app.UseRateLimiter();
 app.MapHealthChecks("/health");
 app.MapProjectEndpoints();
 app.MapSkillEndpoints();
@@ -40,5 +46,6 @@ app.MapExperienceEndpoints();
 app.MapCertificationEndpoints();
 app.MapAboutEndpoints();
 app.MapArticleEndpoints();
+app.MapContactEndpoints();
 
 app.Run();

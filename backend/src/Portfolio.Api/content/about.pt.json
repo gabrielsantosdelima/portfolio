@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Gabriel Lima",
+  "headline": "Desenvolvedor de software",
+  "location": "Cidade, País",
+  "bioParagraphs": [
+    "Texto provisório: substitua por duas ou três frases sobre quem você é e o que constrói.",
+    "Texto provisório: substitua pelo que você está fazendo agora e pelo que quer fazer em seguida."
+  ],
+  "photoPath": "/images/profile-placeholder.svg",
+  "photoAltText": "Retrato provisório de Gabriel Lima. Substitua por uma descrição da foto real."
+}

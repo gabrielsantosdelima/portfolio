@@ -5,5 +5,5 @@ namespace Portfolio.Application.Certifications;
 
 public interface ICertificationCatalog
 {
-    Task<Result<IReadOnlyList<Certification>>> ListAllCertificationsAsync(CancellationToken cancellationToken);
+    Task<Result<IReadOnlyList<Certification>>> ListAllCertificationsAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English);
 }

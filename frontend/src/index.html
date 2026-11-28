@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <title>Gabriel Lima | Portfolio</title>
   <base href="/">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var storedTheme = window.localStorage.getItem('portfolio.theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      }
+    } catch (storageUnavailable) {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>

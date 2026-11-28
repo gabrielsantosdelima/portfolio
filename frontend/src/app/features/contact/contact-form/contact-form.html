@@ -1,0 +1,75 @@
+<form class="contact-form" novalidate [formGroup]="contactForm" (submit)="submitMessage($event)">
+  <div class="contact-field">
+    <label for="contact-name-input">{{ 'contact.nameLabel' | translate }}</label>
+    <input
+      id="contact-name-input"
+      type="text"
+      formControlName="name"
+      autocomplete="name"
+      [attr.maxlength]="nameMaximumLength"
+      [attr.aria-invalid]="resolveErrorMessageKey('name') ? 'true' : null"
+      [attr.aria-describedby]="resolveErrorMessageKey('name') ? 'contact-name-error' : null"
+    />
+    @if (resolveErrorMessageKey('name'); as nameErrorKey) {
+      <p id="contact-name-error" class="contact-field-error">{{ nameErrorKey | translate }}</p>
+    }
+  </div>
+
+  <div class="contact-field">
+    <label for="contact-email-input">{{ 'contact.emailLabel' | translate }}</label>
+    <input
+      id="contact-email-input"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      [attr.maxlength]="emailMaximumLength"
+      [attr.aria-invalid]="resolveErrorMessageKey('email') ? 'true' : null"
+      [attr.aria-describedby]="resolveErrorMessageKey('email') ? 'contact-email-error' : null"
+    />
+    @if (resolveErrorMessageKey('email'); as emailErrorKey) {
+      <p id="contact-email-error" class="contact-field-error">{{ emailErrorKey | translate }}</p>
+    }
+  </div>
+
+  <div class="contact-field">
+    <label for="contact-message-input">{{ 'contact.messageLabel' | translate }}</label>
+    <textarea
+      id="contact-message-input"
+      rows="7"
+      formControlName="message"
+      [attr.maxlength]="messageMaximumLength"
+      [attr.aria-invalid]="resolveErrorMessageKey('message') ? 'true' : null"
+      [attr.aria-describedby]="resolveErrorMessageKey('message') ? 'contact-message-error' : null"
+    ></textarea>
+    @if (resolveErrorMessageKey('message'); as messageErrorKey) {
+      <p id="contact-message-error" class="contact-field-error">
+        {{ messageErrorKey | translate }}
+      </p>
+    }
+  </div>
+
+  <div class="contact-trap" aria-hidden="true">
+    <label for="contact-website-input">Website</label>
+    <input
+      id="contact-website-input"
+      type="text"
+      formControlName="website"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  <button
+    type="submit"
+    class="contact-submit-button"
+    [disabled]="isSending()"
+    [attr.aria-busy]="isSending()"
+  >
+    @if (isSending()) {
+      <span class="contact-submit-spinner" aria-hidden="true"></span>
+      <span>{{ 'contact.sending' | translate }}</span>
+    } @else {
+      <span>{{ 'contact.send' | translate }}</span>
+    }
+  </button>
+</form>

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "kind": "work",
+      "title": "Cargo",
+      "organization": "Nome da Empresa",
+      "location": "Cidade, País",
+      "startDate": "2024-01-01",
+      "endDate": null,
+      "summary": "Texto provisório: substitua por uma ou duas frases sobre a função.",
+      "highlights": [
+        "Texto provisório: substitua por uma conquista concreta.",
+        "Texto provisório: substitua por outra conquista concreta."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Cargo Anterior",
+      "organization": "Nome da Empresa Anterior",
+      "location": "Cidade, País",
+      "startDate": "2021-03-01",
+      "endDate": "2023-12-01",
+      "summary": "Texto provisório: substitua por uma breve descrição da função anterior.",
+      "highlights": [
+        "Texto provisório: substitua por uma conquista concreta."
+      ]
+    },
+    {
+      "kind": "education",
+      "title": "Curso ou Graduação",
+      "organization": "Nome da Instituição",
+      "location": "Cidade, País",
+      "startDate": "2017-02-01",
+      "endDate": "2020-12-01",
+      "summary": "Texto provisório: substitua pelo que você estudou.",
+      "highlights": []
+    }
+  ]
+}

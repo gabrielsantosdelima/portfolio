@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Project } from '../models/project';
@@ -5,7 +6,7 @@ import { ProjectCard } from '../project-card/project-card';
 
 @Component({
   selector: 'app-project-card-list',
-  imports: [ProjectCard],
+  imports: [ProjectCard, TranslatePipe],
   templateUrl: './project-card-list.html',
   styleUrl: './project-card-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

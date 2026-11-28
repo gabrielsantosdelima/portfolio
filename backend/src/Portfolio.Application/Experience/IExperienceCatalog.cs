@@ -5,5 +5,5 @@ namespace Portfolio.Application.Experience;
 
 public interface IExperienceCatalog
 {
-    Task<Result<IReadOnlyList<ExperienceEntry>>> ListAllEntriesAsync(CancellationToken cancellationToken);
+    Task<Result<IReadOnlyList<ExperienceEntry>>> ListAllEntriesAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English);
 }

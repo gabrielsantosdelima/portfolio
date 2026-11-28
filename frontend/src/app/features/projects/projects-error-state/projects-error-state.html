@@ -1,9 +1,9 @@
 <div class="projects-error-state" role="alert">
-  <h2 class="projects-error-state-title">Projects are unavailable</h2>
+  <h2 class="projects-error-state-title">{{ 'projects.unavailableTitle' | translate }}</h2>
   <p class="projects-error-state-message">
-    We couldn't load the projects right now. Please try again in a moment.
+    {{ 'projects.unavailableMessage' | translate }}
   </p>
   <button type="button" class="projects-error-state-retry-button" (click)="requestRetry()">
-    Try again
+    {{ 'common.tryAgain' | translate }}
   </button>
 </div>

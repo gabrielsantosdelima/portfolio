@@ -1,11 +1,11 @@
 <section class="page-section" aria-labelledby="about-page-heading">
   <header class="page-section-header">
-    <h1 id="about-page-heading" class="page-section-title">About</h1>
+    <h1 id="about-page-heading" class="page-section-title">{{ 'about.title' | translate }}</h1>
   </header>
 
   @if (isAboutRequestInProgress()) {
     <div class="about-status" role="status" aria-busy="true">
-      <span class="visually-hidden">Loading about…</span>
+      <span class="visually-hidden">{{ 'about.loading' | translate }}</span>
       <div class="about-skeleton-photo" aria-hidden="true"></div>
       <div class="about-skeleton-lines" aria-hidden="true">
         <div class="about-skeleton-line about-skeleton-line-title"></div>
@@ -15,10 +15,10 @@
     </div>
   } @else if (hasAboutRequestFailed()) {
     <div class="about-notice" role="alert">
-      <h2 class="about-notice-title">About is unavailable</h2>
-      <p>We couldn't load this section right now. Please try again in a moment.</p>
+      <h2 class="about-notice-title">{{ 'about.unavailableTitle' | translate }}</h2>
+      <p>{{ 'about.unavailableMessage' | translate }}</p>
       <button type="button" class="about-retry-button" (click)="retryLoadingAbout()">
-        Try again
+        {{ 'common.tryAgain' | translate }}
       </button>
     </div>
   } @else if (loadedAboutProfile(); as aboutProfile) {

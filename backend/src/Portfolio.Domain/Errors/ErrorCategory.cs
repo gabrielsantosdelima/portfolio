@@ -4,4 +4,5 @@ public enum ErrorCategory
 {
     Unavailable,
     NotFound,
+    Validation,
 }

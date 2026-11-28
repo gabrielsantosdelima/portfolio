@@ -5,7 +5,7 @@
   />
   @if (hasResumeDownloadFailed()) {
     <p class="resume-download-error" role="alert">
-      The resume could not be downloaded right now. Please try again in a moment.
+      {{ 'resume.failed' | translate }}
     </p>
   }
 </div>

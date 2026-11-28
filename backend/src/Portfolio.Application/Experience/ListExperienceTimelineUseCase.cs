@@ -5,9 +5,9 @@ namespace Portfolio.Application.Experience;
 
 public sealed class ListExperienceTimelineUseCase(IExperienceCatalog experienceCatalog)
 {
-    public async Task<Result<IReadOnlyList<ExperienceEntryDto>>> ExecuteAsync(CancellationToken cancellationToken)
+    public async Task<Result<IReadOnlyList<ExperienceEntryDto>>> ExecuteAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English)
     {
-        var listEntriesResult = await experienceCatalog.ListAllEntriesAsync(cancellationToken);
+        var listEntriesResult = await experienceCatalog.ListAllEntriesAsync(cancellationToken, contentLanguage);
 
         return listEntriesResult.Map(OrderNewestFirst);
     }

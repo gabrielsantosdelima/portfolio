@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Portfolio.Application.Common;
 using Portfolio.Application.Experience;
+using Portfolio.Infrastructure.Content;
 using Portfolio.Domain.Experience;
 
 namespace Portfolio.Infrastructure.Experience;
@@ -19,9 +20,11 @@ public sealed partial class JsonFileExperienceCatalog(
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
     };
 
-    public async Task<Result<IReadOnlyList<ExperienceEntry>>> ListAllEntriesAsync(CancellationToken cancellationToken)
+    public async Task<Result<IReadOnlyList<ExperienceEntry>>> ListAllEntriesAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English)
     {
-        var experienceFilePath = Path.GetFullPath(experienceDataOptions.Value.FilePath, hostEnvironment.ContentRootPath);
+        var experienceFilePath = LocalizedContentFilePath.Resolve(
+            Path.GetFullPath(experienceDataOptions.Value.FilePath, hostEnvironment.ContentRootPath),
+            contentLanguage);
 
         try
         {

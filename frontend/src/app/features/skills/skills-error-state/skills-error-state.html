@@ -1,9 +1,9 @@
 <div class="skills-error-state" role="alert">
-  <h2 class="skills-error-state-title">Skills are unavailable</h2>
+  <h2 class="skills-error-state-title">{{ 'skills.unavailableTitle' | translate }}</h2>
   <p class="skills-error-state-message">
-    We couldn't load the skills right now. Please try again in a moment.
+    {{ 'skills.unavailableMessage' | translate }}
   </p>
   <button type="button" class="skills-error-state-retry-button" (click)="requestRetry()">
-    Try again
+    {{ 'common.tryAgain' | translate }}
   </button>
 </div>

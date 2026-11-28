@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "certifications": [
+    {
+      "name": "Título da Certificação",
+      "issuer": "Organização Emissora",
+      "issuedOn": "2024-06-01",
+      "expiresOn": null,
+      "credentialId": "PLACEHOLDER-0001",
+      "verificationUrl": "https://example.com/verify/placeholder-0001",
+      "badgeImageUrl": null
+    },
+    {
+      "name": "Outro Título de Certificação",
+      "issuer": "Outra Organização Emissora",
+      "issuedOn": "2022-09-01",
+      "expiresOn": "2025-09-01",
+      "credentialId": null,
+      "verificationUrl": "https://example.com/verify/placeholder-0002",
+      "badgeImageUrl": null
+    }
+  ]
+}

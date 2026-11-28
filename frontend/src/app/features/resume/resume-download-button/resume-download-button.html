@@ -7,11 +7,11 @@
 >
   @if (isDownloadInProgress()) {
     <span class="resume-download-spinner" aria-hidden="true"></span>
-    <span>Preparing resume…</span>
+    <span>{{ 'resume.preparing' | translate }}</span>
   } @else {
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="resume-download-icon">
       <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16" />
     </svg>
-    <span>Download resume</span>
+    <span>{{ 'resume.download' | translate }}</span>
   }
 </button>

@@ -1,9 +1,11 @@
 <section class="project-detail-page" aria-labelledby="project-detail-heading">
-  <a class="project-detail-back-link" routerLink="/projects">All projects</a>
+  <a class="project-detail-back-link" routerLink="/projects">{{
+    'projects.detailBack' | translate
+  }}</a>
 
   @if (isReadmeRequestInProgress()) {
     <div class="project-detail-status" role="status" aria-busy="true">
-      <span class="visually-hidden">Loading project…</span>
+      <span class="visually-hidden">{{ 'projects.detailLoading' | translate }}</span>
       <div class="skeleton-line skeleton-line-title" aria-hidden="true"></div>
       <div class="skeleton-line" aria-hidden="true"></div>
       <div class="skeleton-line" aria-hidden="true"></div>
@@ -11,21 +13,23 @@
     </div>
   } @else if (isProjectMissing()) {
     <div class="project-detail-notice" role="status">
-      <h1 id="project-detail-heading" class="project-detail-notice-title">Project not found</h1>
+      <h1 id="project-detail-heading" class="project-detail-notice-title">
+        {{ 'projects.detailNotFoundTitle' | translate }}
+      </h1>
       <p class="project-detail-notice-message">
-        There is no public project with that name, or it has no README to show.
+        {{ 'projects.detailNotFoundMessage' | translate }}
       </p>
     </div>
   } @else if (hasReadmeRequestFailed()) {
     <div class="project-detail-notice project-detail-notice-error" role="alert">
       <h1 id="project-detail-heading" class="project-detail-notice-title">
-        The README is unavailable
+        {{ 'projects.detailUnavailableTitle' | translate }}
       </h1>
       <p class="project-detail-notice-message">
-        We couldn't load this project right now. Please try again in a moment.
+        {{ 'projects.detailUnavailableMessage' | translate }}
       </p>
       <button type="button" class="project-detail-retry-button" (click)="retryLoadingReadme()">
-        Try again
+        {{ 'common.tryAgain' | translate }}
       </button>
     </div>
   } @else if (loadedProjectReadme(); as projectReadme) {
@@ -36,11 +40,13 @@
       }
       <p class="project-detail-links">
         <a [href]="projectReadme.repositoryUrl" target="_blank" rel="noopener noreferrer">
-          Repository<span class="visually-hidden"> (opens in a new tab)</span>
+          {{ 'projects.repository' | translate
+          }}<span class="visually-hidden"> {{ 'common.opensInNewTab' | translate }}</span>
         </a>
         @if (projectReadme.homepageUrl; as homepageUrl) {
           <a [href]="homepageUrl" target="_blank" rel="noopener noreferrer">
-            Live demo<span class="visually-hidden"> (opens in a new tab)</span>
+            {{ 'projects.liveDemo' | translate
+            }}<span class="visually-hidden"> {{ 'common.opensInNewTab' | translate }}</span>
           </a>
         }
       </p>

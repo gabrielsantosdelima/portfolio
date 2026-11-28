@@ -1,6 +1,9 @@
 <div class="skills-overview">
   <app-skills-page class="skills-overview-curated" />
-  <aside class="skills-overview-github" aria-label="Language usage on GitHub">
+  <aside
+    class="skills-overview-github"
+    [attr.aria-label]="'skills.languageUsageAsideLabel' | translate"
+  >
     <app-language-usage-section />
   </aside>
 </div>

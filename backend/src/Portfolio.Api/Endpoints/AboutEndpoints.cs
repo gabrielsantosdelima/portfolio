@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using Portfolio.Api.Http;
+using Portfolio.Application.Common;
 using Portfolio.Application.About;
 
 namespace Portfolio.Api.Endpoints;
@@ -14,16 +16,17 @@ public static class AboutEndpoints
 
         aboutGroup.MapGet(string.Empty, GetAboutProfileAsync)
             .WithName("GetAboutProfile")
-            .WithSummary("Returns the short bio and photo reference from the versioned data file.");
+            .WithSummary("Returns the short bio and photo reference from the versioned data file; lang=pt selects the Portuguese file when present.");
 
         return endpoints;
     }
 
     private static async Task<Results<Ok<AboutProfileDto>, ProblemHttpResult>> GetAboutProfileAsync(
         GetAboutProfileUseCase getAboutProfileUseCase,
+        [FromQuery(Name = "lang")] string? contentLanguageCode,
         CancellationToken cancellationToken)
     {
-        var getProfileResult = await getAboutProfileUseCase.ExecuteAsync(cancellationToken);
+        var getProfileResult = await getAboutProfileUseCase.ExecuteAsync(cancellationToken, ContentLanguageParser.ParseOrEnglish(contentLanguageCode));
 
         return getProfileResult.Match<Results<Ok<AboutProfileDto>, ProblemHttpResult>>(
             aboutProfile => TypedResults.Ok(aboutProfile),

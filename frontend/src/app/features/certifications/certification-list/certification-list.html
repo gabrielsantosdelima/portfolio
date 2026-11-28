@@ -1,4 +1,4 @@
-<ul class="certification-list" aria-label="Certifications">
+<ul class="certification-list" [attr.aria-label]="'certifications.listLabel' | translate">
   @for (certification of certifications(); track certification.verificationUrl) {
     <li class="certification-item">
       <article class="certification-card">
@@ -6,7 +6,7 @@
           <img
             class="certification-badge certification-badge-image"
             [src]="badgeImageUrl"
-            [alt]="certification.name + ' badge'"
+            [alt]="'certifications.badgeAlt' | translate: { name: certification.name }"
             width="64"
             height="64"
             loading="lazy"
@@ -20,15 +20,23 @@
           <h2 class="certification-name">{{ certification.name }}</h2>
           <p class="certification-issuer">{{ certification.issuer }}</p>
           <p class="certification-dates">
-            Issued <time [attr.datetime]="certification.issuedOn">{{ certification.issuedOn | date: 'MMM y' }}</time>
+            {{ 'certifications.issued' | translate }}
+            <time [attr.datetime]="certification.issuedOn">{{
+              certification.issuedOn | localizedDate: 'MMM y'
+            }}</time>
             @if (certification.expiresOn; as expiresOn) {
               <span aria-hidden="true"> · </span>
-              {{ certification.isExpired ? 'Expired' : 'Expires' }}
-              <time [attr.datetime]="expiresOn">{{ expiresOn | date: 'MMM y' }}</time>
+              {{
+                (certification.isExpired ? 'certifications.expired' : 'certifications.expires')
+                  | translate
+              }}
+              <time [attr.datetime]="expiresOn">{{ expiresOn | localizedDate: 'MMM y' }}</time>
             }
           </p>
           @if (certification.credentialId; as credentialId) {
-            <p class="certification-credential">Credential ID {{ credentialId }}</p>
+            <p class="certification-credential">
+              {{ 'certifications.credentialId' | translate }} {{ credentialId }}
+            </p>
           }
           <a
             class="certification-verification-link"
@@ -36,8 +44,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Verify credential<span class="visually-hidden">
-              for {{ certification.name }} (opens in a new tab)</span
+            {{ 'certifications.verify' | translate
+            }}<span class="visually-hidden">
+              {{ 'common.opensInNewTabFor' | translate: { name: certification.name } }}</span
             >
           </a>
         </div>

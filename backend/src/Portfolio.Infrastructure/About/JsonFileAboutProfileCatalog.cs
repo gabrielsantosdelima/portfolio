@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Portfolio.Application.About;
 using Portfolio.Application.Common;
 using Portfolio.Domain.About;
+using Portfolio.Infrastructure.Content;
 
 namespace Portfolio.Infrastructure.About;
 
@@ -15,9 +16,11 @@ public sealed partial class JsonFileAboutProfileCatalog(
 {
     private static readonly JsonSerializerOptions AboutJsonSerializerOptions = new(JsonSerializerDefaults.Web);
 
-    public async Task<Result<AboutProfile>> GetProfileAsync(CancellationToken cancellationToken)
+    public async Task<Result<AboutProfile>> GetProfileAsync(CancellationToken cancellationToken, ContentLanguage contentLanguage = ContentLanguage.English)
     {
-        var aboutFilePath = Path.GetFullPath(aboutDataOptions.Value.FilePath, hostEnvironment.ContentRootPath);
+        var aboutFilePath = LocalizedContentFilePath.Resolve(
+            Path.GetFullPath(aboutDataOptions.Value.FilePath, hostEnvironment.ContentRootPath),
+            contentLanguage);
 
         try
         {

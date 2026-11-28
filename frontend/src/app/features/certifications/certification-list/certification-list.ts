@@ -1,10 +1,11 @@
-import { DatePipe } from '@angular/common';
+import { LocalizedDatePipe } from '../../../core/i18n/localized-date.pipe';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Certification } from '../models/certification';
 
 @Component({
   selector: 'app-certification-list',
-  imports: [DatePipe],
+  imports: [LocalizedDatePipe, TranslatePipe],
   templateUrl: './certification-list.html',
   styleUrl: './certification-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
