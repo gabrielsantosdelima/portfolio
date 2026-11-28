@@ -25,3 +25,6 @@ blob-report/
 Thumbs.db
 .env
 .env.*
+
+backend/src/Portfolio.Api/resume-storage/*
+!backend/src/Portfolio.Api/resume-storage/.gitkeep

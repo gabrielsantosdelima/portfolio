@@ -1,0 +1,11 @@
+<div class="resume-download">
+  <app-resume-download-button
+    [isDownloadInProgress]="isResumeDownloadInProgress()"
+    (downloadRequested)="downloadResume()"
+  />
+  @if (hasResumeDownloadFailed()) {
+    <p class="resume-download-error" role="alert">
+      The resume could not be downloaded right now. Please try again in a moment.
+    </p>
+  }
+</div>

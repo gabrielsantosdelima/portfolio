@@ -3,8 +3,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Portfolio.Application.Projects;
+using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
 using Portfolio.Infrastructure.GitHub;
+using Portfolio.Infrastructure.Resume;
 using Portfolio.Infrastructure.Skills;
 
 namespace Portfolio.Infrastructure;
@@ -43,6 +45,18 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
 
         services.AddSingleton<ISkillCatalog, ConfiguredSkillCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddFileSystemResumeInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<ResumeStorageOptions>()
+            .Bind(configuration.GetSection(ResumeStorageOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IResumeFileStorage, FileSystemResumeStorage>();
 
         return services;
     }

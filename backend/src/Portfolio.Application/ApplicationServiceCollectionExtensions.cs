@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Portfolio.Application.Projects;
+using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
 
 namespace Portfolio.Application;
@@ -10,6 +11,7 @@ public static class ApplicationServiceCollectionExtensions
     {
         services.AddTransient<ListPortfolioProjectsUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
+        services.AddTransient<DownloadCurrentResumeUseCase>();
 
         return services;
     }
