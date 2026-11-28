@@ -11,7 +11,7 @@ export interface SocialLink {
 export const SOCIAL_LINKS = new InjectionToken<readonly SocialLink[]>('SOCIAL_LINKS', {
   providedIn: 'root',
   factory: () => [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-lima', icon: 'linkedin' },
-    { label: 'GitHub', url: 'https://github.com/gabriel-lima', icon: 'github' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-santos-de-lima/', icon: 'linkedin' },
+    { label: 'GitHub', url: 'https://github.com/gabrielsantosdelima', icon: 'github' },
   ],
 });
