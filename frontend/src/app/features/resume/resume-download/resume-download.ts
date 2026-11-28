@@ -1,5 +1,9 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  AnalyticsService,
+  RESUME_DOWNLOAD_EVENT_NAME,
+} from '../../../core/analytics/analytics.service';
 import { ResumeDownloadButton } from '../resume-download-button/resume-download-button';
 import { ResumeDownloadService } from '../services/resume-download.service';
 
@@ -12,6 +16,7 @@ import { ResumeDownloadService } from '../services/resume-download.service';
 })
 export class ResumeDownload {
   private readonly resumeDownloadService = inject(ResumeDownloadService);
+  private readonly analyticsService = inject(AnalyticsService);
 
   protected readonly isResumeDownloadInProgress = signal(false);
   protected readonly hasResumeDownloadFailed = signal(false);
@@ -26,6 +31,7 @@ export class ResumeDownload {
 
     try {
       await this.resumeDownloadService.downloadResume();
+      this.analyticsService.trackEvent(RESUME_DOWNLOAD_EVENT_NAME);
     } catch {
       this.hasResumeDownloadFailed.set(true);
     } finally {

@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
+import { AnalyticsService } from './core/analytics/analytics.service';
 import { SeoService } from './core/seo/seo.service';
 
 export const appConfig: ApplicationConfig = {
@@ -16,6 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideAppInitializer(() => {
       inject(SeoService);
+      inject(AnalyticsService).startTrackingWhenConfiguredAndAllowed();
     }),
   ],
 };
