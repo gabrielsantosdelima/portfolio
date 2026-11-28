@@ -22,12 +22,14 @@ public static class ErrorProblemHttpResultExtensions
     private static int MapErrorCategoryToStatusCode(ErrorCategory errorCategory) => errorCategory switch
     {
         ErrorCategory.Unavailable => StatusCodes.Status503ServiceUnavailable,
+        ErrorCategory.NotFound => StatusCodes.Status404NotFound,
         _ => StatusCodes.Status500InternalServerError,
     };
 
     private static string MapErrorCategoryToTitle(ErrorCategory errorCategory) => errorCategory switch
     {
         ErrorCategory.Unavailable => "Service unavailable",
+        ErrorCategory.NotFound => "Not found",
         _ => "Unexpected error",
     };
 }

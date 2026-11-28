@@ -10,6 +10,7 @@ builder.Services.AddFrontendCorsPolicy(builder.Configuration);
 builder.Services.AddApplicationUseCases();
 builder.Services.AddGitHubProjectsInfrastructure(builder.Configuration);
 builder.Services.AddConfiguredSkillsInfrastructure(builder.Configuration);
+builder.Services.AddFileSystemResumeInfrastructure(builder.Configuration);
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -30,5 +31,6 @@ app.UseCors(FrontendCorsServiceCollectionExtensions.FrontendCorsPolicyName);
 app.MapHealthChecks("/health");
 app.MapProjectEndpoints();
 app.MapSkillEndpoints();
+app.MapResumeEndpoints();
 
 app.Run();
