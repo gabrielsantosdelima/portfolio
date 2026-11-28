@@ -28,3 +28,5 @@ Thumbs.db
 
 backend/src/Portfolio.Api/resume-storage/*
 !backend/src/Portfolio.Api/resume-storage/.gitkeep
+
+!.env.example

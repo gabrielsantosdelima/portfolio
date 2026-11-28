@@ -1,0 +1,57 @@
+services:
+  api:
+    build:
+      context: ./backend
+    image: portfolio-api:local
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-5080}:8080"
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      FrontendCors__AllowedOrigins__0: "${FRONTEND_ORIGIN:-http://localhost:8080}"
+      GitHub__AccessToken: "${GITHUB_ACCESS_TOKEN:-}"
+      Resume__FilePath: "/data/resume/resume.pdf"
+      Contact__Smtp__Host: "${SMTP_HOST:-}"
+      Contact__Smtp__Port: "${SMTP_PORT:-587}"
+      Contact__Smtp__Username: "${SMTP_USERNAME:-}"
+      Contact__Smtp__Password: "${SMTP_PASSWORD:-}"
+      Contact__Smtp__SenderAddress: "${SMTP_SENDER_ADDRESS:-}"
+      Contact__Smtp__DestinationAddress: "${SMTP_DESTINATION_ADDRESS:-}"
+    volumes:
+      - type: bind
+        source: "${RESUME_DIRECTORY:-./backend/src/Portfolio.Api/resume-storage}"
+        target: /data/resume
+        read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --spider http://127.0.0.1:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: ./frontend
+    image: portfolio-web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    environment:
+      API_UPSTREAM: "http://api:8080"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --spider http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
