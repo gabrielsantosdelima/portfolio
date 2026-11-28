@@ -21,7 +21,7 @@ public sealed class SkillsEndpointTests : IAsyncDisposable
 
         skillsResponse.StatusCode.ShouldBe(HttpStatusCode.OK);
         var categoryNames = skillCategories.Select(skillCategory => skillCategory.GetProperty("category").GetString());
-        categoryNames.ShouldBe(["Backend", "Frontend", "Database", "DevOps", "Testing"]);
+        categoryNames.ShouldBe(["Backend", "Frontend", "Database", "DevOps", "Testing", "AI"]);
     }
 
     [Fact]

@@ -4,8 +4,8 @@
   "headline": "Software Engineer",
   "location": "Manaus, Brazil",
   "bioParagraphs": [
-    "I'm a software engineer with over five years of experience building distributed .NET systems for banking, insurance and manufacturing, where reliability and precision are the baseline. I specialize in event-driven microservices with .NET 10 and C#, using CQRS, Domain-Driven Design and Clean Architecture, and I deliver on Azure and AWS with containerized services and automated CI/CD pipelines.",
-    "Right now I'm at the Institute of Technology SiDi in Manaus, moving GTC, an enterprise platform for Compal Electronics, from legacy .NET Core and Angular to .NET 10 and React. Outside work, I'm building Cadence, a piano practice tracker in .NET 10 and React, deployed to AWS. I'm comfortable bridging mainframe COBOL/DB2 environments with cloud-ready .NET architectures, and that's the kind of work I want to keep doing."
+    "I'm a software engineer with over five years of experience building distributed .NET systems for banking, insurance and manufacturing, where reliability and precision are the baseline. I specialize in event-driven microservices with .NET 10 and C#, using CQRS, Domain-Driven Design and Clean Architecture, and I deliver on Azure and AWS with containerized services and automated CI/CD pipelines. I also use AI in how I build software, through spec-driven development and programming with agents and subagents.",
+    "Right now I'm at the Institute of Technology SiDi in Manaus, moving GTC, an enterprise platform for Compal Electronics, from legacy .NET Core and Angular to .NET 10 and React. Outside work, I'm building Cadence, a piano practice tracker in .NET 10 and React, deployed to AWS. I'm comfortable bridging mainframe COBOL/DB2 environments with cloud-ready .NET architectures, and I'm looking for opportunities as a Senior .NET/AI Engineer across LATAM."
   ],
   "photoPath": "/images/gabriel-lima-portrait.jpg",
   "photoAltText": "Portrait of Gabriel Lima, head and shoulders, wearing a dark sweater against a grey background."
