@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { TranslationKey } from '../../core/i18n/translations/english-translations';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 interface NavigationEntry {
   readonly labelKey: TranslationKey;
@@ -11,7 +12,7 @@ interface NavigationEntry {
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, LanguageSwitcher],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, LanguageSwitcher, ThemeToggle],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

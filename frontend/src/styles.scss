@@ -45,6 +45,14 @@
   --color-danger-surface: light-dark(#fbece6, #261611);
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {

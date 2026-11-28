@@ -19,6 +19,9 @@ export const PORTUGUESE_TRANSLATIONS: Record<TranslationKey, string> = {
   'language.englishLabel': 'English',
   'language.portugueseLabel': 'Português (Brasil)',
 
+  'theme.switchToDark': 'Mudar para o tema escuro',
+  'theme.switchToLight': 'Mudar para o tema claro',
+
   'footer.socialLinksLabel': 'Redes sociais',
 
   'resume.download': 'Baixar currículo',

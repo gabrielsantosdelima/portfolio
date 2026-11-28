@@ -17,6 +17,9 @@ export const ENGLISH_TRANSLATIONS = {
   'language.englishLabel': 'English',
   'language.portugueseLabel': 'Português (Brasil)',
 
+  'theme.switchToDark': 'Switch to dark theme',
+  'theme.switchToLight': 'Switch to light theme',
+
   'footer.socialLinksLabel': 'Social links',
 
   'resume.download': 'Download resume',
