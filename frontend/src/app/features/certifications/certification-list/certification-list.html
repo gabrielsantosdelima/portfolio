@@ -1,0 +1,47 @@
+<ul class="certification-list" aria-label="Certifications">
+  @for (certification of certifications(); track certification.verificationUrl) {
+    <li class="certification-item">
+      <article class="certification-card">
+        @if (certification.badgeImageUrl; as badgeImageUrl) {
+          <img
+            class="certification-badge certification-badge-image"
+            [src]="badgeImageUrl"
+            [alt]="certification.name + ' badge'"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+        } @else {
+          <span class="certification-badge certification-badge-monogram" aria-hidden="true">{{
+            buildIssuerMonogram(certification.issuer)
+          }}</span>
+        }
+        <div class="certification-body">
+          <h2 class="certification-name">{{ certification.name }}</h2>
+          <p class="certification-issuer">{{ certification.issuer }}</p>
+          <p class="certification-dates">
+            Issued <time [attr.datetime]="certification.issuedOn">{{ certification.issuedOn | date: 'MMM y' }}</time>
+            @if (certification.expiresOn; as expiresOn) {
+              <span aria-hidden="true"> · </span>
+              {{ certification.isExpired ? 'Expired' : 'Expires' }}
+              <time [attr.datetime]="expiresOn">{{ expiresOn | date: 'MMM y' }}</time>
+            }
+          </p>
+          @if (certification.credentialId; as credentialId) {
+            <p class="certification-credential">Credential ID {{ credentialId }}</p>
+          }
+          <a
+            class="certification-verification-link"
+            [href]="certification.verificationUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Verify credential<span class="visually-hidden">
+              for {{ certification.name }} (opens in a new tab)</span
+            >
+          </a>
+        </div>
+      </article>
+    </li>
+  }
+</ul>

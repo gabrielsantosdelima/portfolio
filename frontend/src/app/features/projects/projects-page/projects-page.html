@@ -2,7 +2,7 @@
   <header class="projects-page-header">
     <h1 id="projects-page-heading" class="projects-page-title">Projects</h1>
     <p class="projects-page-subtitle">
-      Public repositories from GitHub, most recently updated first.
+      Public repositories from GitHub. Featured ones first, then most recently updated.
     </p>
   </header>
 
@@ -13,6 +13,17 @@
   } @else if (loadedProjects().length === 0) {
     <app-projects-empty-state />
   } @else {
-    <app-project-card-list [projects]="loadedProjects()" />
+    <app-projects-filter-bar
+      [criteria]="filterCriteria()"
+      [availableLanguages]="availableLanguages()"
+      [availableTopics]="availableTopics()"
+      [resultCount]="visibleProjects().length"
+      (criteriaChanged)="applyFilterCriteria($event)"
+    />
+    @if (visibleProjects().length === 0) {
+      <app-projects-no-matches (clearFiltersRequested)="clearFilters()" />
+    } @else {
+      <app-project-card-list [projects]="visibleProjects()" />
+    }
   }
 </section>

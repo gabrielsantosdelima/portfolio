@@ -16,7 +16,22 @@ public static class SkillEndpoints
             .WithName("ListSkillsGroupedByCategory")
             .WithSummary("Lists the configured skills grouped by category, in configured order.");
 
+        skillsGroup.MapGet("languages", ListLanguageUsageAsync)
+            .WithName("ListLanguageUsage")
+            .WithSummary("Lists language usage percentages aggregated across the portfolio repositories, largest first.");
+
         return endpoints;
+    }
+
+    private static async Task<Results<Ok<IReadOnlyList<LanguageUsageDto>>, ProblemHttpResult>> ListLanguageUsageAsync(
+        ListLanguageUsageUseCase listLanguageUsageUseCase,
+        CancellationToken cancellationToken)
+    {
+        var listLanguageUsageResult = await listLanguageUsageUseCase.ExecuteAsync(cancellationToken);
+
+        return listLanguageUsageResult.Match<Results<Ok<IReadOnlyList<LanguageUsageDto>>, ProblemHttpResult>>(
+            languageUsage => TypedResults.Ok(languageUsage),
+            failureError => failureError.ToProblemHttpResult());
     }
 
     private static Results<Ok<IReadOnlyList<SkillCategoryDto>>, ProblemHttpResult> ListSkillsGroupedByCategory(

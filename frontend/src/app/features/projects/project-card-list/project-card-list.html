@@ -1,7 +1,16 @@
 <ul class="project-card-list" aria-label="Projects">
   @for (project of projects(); track project.repositoryUrl) {
     <li class="project-card-list-item">
-      <app-project-card [project]="project" />
+      <app-project-card [project]="project">
+        <a
+          projectCardAction
+          class="project-card-detail-link"
+          [href]="buildProjectDetailPath(project)"
+          (click)="openProjectDetail($event, project)"
+        >
+          README<span class="visually-hidden"> of {{ project.name }}</span>
+        </a>
+      </app-project-card>
     </li>
   }
 </ul>

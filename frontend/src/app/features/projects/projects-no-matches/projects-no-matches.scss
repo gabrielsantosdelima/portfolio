@@ -1,0 +1,36 @@
+.projects-no-matches {
+  padding: var(--space-12) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.projects-no-matches-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-heading-2);
+}
+
+.projects-no-matches-message {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.projects-no-matches-clear-button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-accent-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-quick) var(--motion-easing);
+
+  &:hover {
+    background: var(--color-accent-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

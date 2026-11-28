@@ -1,0 +1,29 @@
+.skills-overview {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--layout-content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-16);
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+    gap: var(--space-12);
+  }
+}
+
+.skills-overview-curated {
+  margin-inline: calc(var(--space-4) * -1);
+
+  @media (min-width: 64rem) {
+    margin-inline: 0;
+  }
+}
+
+.skills-overview-github {
+  @media (min-width: 64rem) {
+    position: sticky;
+    top: var(--space-6);
+    margin-top: var(--space-12);
+  }
+}

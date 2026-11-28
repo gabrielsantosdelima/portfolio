@@ -14,13 +14,29 @@ public static class ProjectEndpoints
 
         projectsGroup.MapGet(string.Empty, ListPortfolioProjectsAsync)
             .WithName("ListPortfolioProjects")
-            .WithSummary("Lists public, non-fork, non-archived GitHub repositories ordered by last push date, newest first.");
+            .WithSummary("Lists public, non-fork, non-archived GitHub repositories ordered by last push date, newest first, with configured featured repositories pinned at the top.");
+
+        projectsGroup.MapGet("{repositoryName}/readme", GetProjectReadmeAsync)
+            .WithName("GetProjectReadme")
+            .WithSummary("Returns a portfolio project with its README rendered as sanitized HTML.");
 
         return endpoints;
     }
 
+    private static async Task<Results<Ok<ProjectReadmeDto>, ProblemHttpResult>> GetProjectReadmeAsync(
+        string repositoryName,
+        GetProjectReadmeUseCase getProjectReadmeUseCase,
+        CancellationToken cancellationToken)
+    {
+        var getReadmeResult = await getProjectReadmeUseCase.ExecuteAsync(repositoryName, cancellationToken);
+
+        return getReadmeResult.Match<Results<Ok<ProjectReadmeDto>, ProblemHttpResult>>(
+            projectReadme => TypedResults.Ok(projectReadme),
+            failureError => failureError.ToProblemHttpResult());
+    }
+
     private static async Task<Results<Ok<IReadOnlyList<ProjectDto>>, ProblemHttpResult>> ListPortfolioProjectsAsync(
-        ListPortfolioProjectsUseCase listPortfolioProjectsUseCase,
+        ListPortfolioProjectsWithFeaturedFirstUseCase listPortfolioProjectsUseCase,
         CancellationToken cancellationToken)
     {
         var listProjectsResult = await listPortfolioProjectsUseCase.ExecuteAsync(cancellationToken);

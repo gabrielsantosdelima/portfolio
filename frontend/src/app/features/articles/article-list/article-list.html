@@ -1,0 +1,26 @@
+<ol class="article-list" aria-label="Latest articles">
+  @for (article of articles(); track article.url) {
+    <li class="article-item">
+      <article class="article-card">
+        <p class="article-published">
+          <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date: 'mediumDate' }}</time>
+        </p>
+        <h2 class="article-title">
+          <a class="article-link" [href]="article.url" target="_blank" rel="noopener noreferrer">
+            {{ article.title }}<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </h2>
+        @if (article.summary; as summary) {
+          <p class="article-summary">{{ summary }}</p>
+        }
+        @if (article.tags.length > 0) {
+          <ul class="article-tags" aria-label="Tags">
+            @for (tag of article.tags; track tag) {
+              <li class="article-tag">{{ tag }}</li>
+            }
+          </ul>
+        }
+      </article>
+    </li>
+  }
+</ol>

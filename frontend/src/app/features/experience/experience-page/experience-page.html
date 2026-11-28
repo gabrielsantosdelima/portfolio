@@ -1,0 +1,30 @@
+<section class="page-section" aria-labelledby="experience-page-heading">
+  <header class="page-section-header">
+    <h1 id="experience-page-heading" class="page-section-title">Experience</h1>
+    <p class="page-section-subtitle">Where I have worked and studied, newest first.</p>
+  </header>
+
+  @if (isExperienceRequestInProgress()) {
+    <div class="experience-status" role="status" aria-busy="true">
+      <span class="visually-hidden">Loading experience…</span>
+      <div class="experience-skeleton-line experience-skeleton-line-title" aria-hidden="true"></div>
+      <div class="experience-skeleton-line" aria-hidden="true"></div>
+      <div class="experience-skeleton-line experience-skeleton-line-short" aria-hidden="true"></div>
+    </div>
+  } @else if (hasExperienceRequestFailed()) {
+    <div class="experience-notice experience-notice-error" role="alert">
+      <h2 class="experience-notice-title">Experience is unavailable</h2>
+      <p>We couldn't load the timeline right now. Please try again in a moment.</p>
+      <button type="button" class="experience-retry-button" (click)="retryLoadingExperience()">
+        Try again
+      </button>
+    </div>
+  } @else if (loadedExperienceEntries().length === 0) {
+    <div class="experience-notice" role="status">
+      <h2 class="experience-notice-title">Nothing here yet</h2>
+      <p>No experience has been added so far.</p>
+    </div>
+  } @else {
+    <app-experience-timeline [experienceEntries]="loadedExperienceEntries()" />
+  }
+</section>

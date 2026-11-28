@@ -2,10 +2,19 @@ using System.Net.Http.Headers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Portfolio.Application.About;
+using Portfolio.Application.Articles;
+using Portfolio.Application.Certifications;
+using Portfolio.Application.Experience;
 using Portfolio.Application.Projects;
 using Portfolio.Application.Resume;
 using Portfolio.Application.Skills;
+using Portfolio.Infrastructure.About;
+using Portfolio.Infrastructure.Articles;
+using Portfolio.Infrastructure.Certifications;
+using Portfolio.Infrastructure.Experience;
 using Portfolio.Infrastructure.GitHub;
+using Portfolio.Infrastructure.Markdown;
 using Portfolio.Infrastructure.Resume;
 using Portfolio.Infrastructure.Skills;
 
@@ -34,6 +43,25 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddTransient<IGitHubRepositoryProvider, CachedGitHubRepositoryProvider>();
 
+        services.AddHttpClient<IGitHubReadmeApiClient, GitHubReadmeApiClient>(GitHubReadmeApiClient.HttpClientName, ConfigureGitHubHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddHttpClient<IGitHubLanguageApiClient, GitHubLanguageApiClient>(GitHubLanguageApiClient.HttpClientName, ConfigureGitHubHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(GitHubOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IGitHubLanguageUsageProvider, CachedGitHubLanguageUsageProvider>();
+        services.AddTransient<IGitHubReadmeProvider, CachedGitHubReadmeProvider>();
+        services.AddSingleton<IMarkdownRenderer, SanitizedMarkdownRenderer>();
+
+        services.AddOptions<FeaturedProjectsOptions>()
+            .Bind(configuration.GetSection(FeaturedProjectsOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IFeaturedProjectCatalog, ConfiguredFeaturedProjectCatalog>();
+
         return services;
     }
 
@@ -49,6 +77,60 @@ public static class InfrastructureServiceCollectionExtensions
         return services;
     }
 
+    public static IServiceCollection AddJsonFileExperienceInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<ExperienceDataOptions>()
+            .Bind(configuration.GetSection(ExperienceDataOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IExperienceCatalog, JsonFileExperienceCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddJsonFileCertificationInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<CertificationDataOptions>()
+            .Bind(configuration.GetSection(CertificationDataOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<ICertificationCatalog, JsonFileCertificationCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddJsonFileAboutInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<AboutDataOptions>()
+            .Bind(configuration.GetSection(AboutDataOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IAboutProfileCatalog, JsonFileAboutProfileCatalog>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddDevToArticlesInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<DevToOptions>()
+            .Bind(configuration.GetSection(DevToOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddHybridCache();
+
+        services.AddHttpClient<IDevToFeedClient, DevToFeedClient>(DevToFeedClient.HttpClientName, ConfigureDevToHttpClient)
+            .AddStandardResilienceHandler(resilienceOptions =>
+                configuration.GetSection(DevToOptions.ResilienceConfigurationSectionName).Bind(resilienceOptions));
+
+        services.AddTransient<IArticleFeedProvider, CachedArticleFeedProvider>();
+
+        return services;
+    }
+
     public static IServiceCollection AddFileSystemResumeInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<ResumeStorageOptions>()
@@ -59,6 +141,16 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IResumeFileStorage, FileSystemResumeStorage>();
 
         return services;
+    }
+
+    private static void ConfigureDevToHttpClient(IServiceProvider serviceProvider, HttpClient httpClient)
+    {
+        var devToOptions = serviceProvider.GetRequiredService<IOptions<DevToOptions>>().Value;
+
+        httpClient.BaseAddress = devToOptions.FeedBaseUrl;
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/rss+xml"));
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml", 0.9));
+        httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(UserAgentProductName, UserAgentProductVersion));
     }
 
     private static void ConfigureGitHubHttpClient(IServiceProvider serviceProvider, HttpClient httpClient)

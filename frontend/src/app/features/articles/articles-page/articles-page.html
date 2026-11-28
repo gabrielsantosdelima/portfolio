@@ -1,0 +1,34 @@
+<section class="page-section" aria-labelledby="articles-page-heading">
+  <header class="page-section-header">
+    <h1 id="articles-page-heading" class="page-section-title">Articles</h1>
+    <p class="page-section-subtitle">Latest posts from my dev.to feed.</p>
+  </header>
+
+  @if (isArticlesRequestInProgress()) {
+    <div class="articles-status" role="status" aria-busy="true">
+      <span class="visually-hidden">Loading articles…</span>
+      @for (skeletonIndex of [0, 1, 2]; track skeletonIndex) {
+        <div class="articles-skeleton-card" aria-hidden="true">
+          <div class="articles-skeleton-line articles-skeleton-line-short"></div>
+          <div class="articles-skeleton-line articles-skeleton-line-title"></div>
+          <div class="articles-skeleton-line"></div>
+        </div>
+      }
+    </div>
+  } @else if (hasArticlesRequestFailed()) {
+    <div class="articles-notice articles-notice-error" role="alert">
+      <h2 class="articles-notice-title">Articles are unavailable</h2>
+      <p>We couldn't load the articles right now. Please try again in a moment.</p>
+      <button type="button" class="articles-retry-button" (click)="retryLoadingArticles()">
+        Try again
+      </button>
+    </div>
+  } @else if (loadedArticles().length === 0) {
+    <div class="articles-notice" role="status">
+      <h2 class="articles-notice-title">No articles yet</h2>
+      <p>Nothing has been published on dev.to so far.</p>
+    </div>
+  } @else {
+    <app-article-list [articles]="loadedArticles()" />
+  }
+</section>

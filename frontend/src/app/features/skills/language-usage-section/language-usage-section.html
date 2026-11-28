@@ -1,0 +1,19 @@
+<section class="language-usage-section" aria-labelledby="language-usage-heading">
+  <h3 id="language-usage-heading" class="language-usage-title">Languages on GitHub</h3>
+  <p class="language-usage-subtitle">Share of code across my public repositories.</p>
+
+  @if (isLanguageUsageRequestInProgress()) {
+    <p class="language-usage-note" role="status" aria-busy="true">Loading language usage…</p>
+  } @else if (hasLanguageUsageRequestFailed()) {
+    <p class="language-usage-note">
+      Language usage is unavailable right now.
+      <button type="button" class="language-usage-retry-button" (click)="retryLoadingLanguageUsage()">
+        Try again
+      </button>
+    </p>
+  } @else if (topLanguageUsages().length === 0) {
+    <p class="language-usage-note">No language data yet.</p>
+  } @else {
+    <app-language-usage-list [languageUsages]="topLanguageUsages()" />
+  }
+</section>
