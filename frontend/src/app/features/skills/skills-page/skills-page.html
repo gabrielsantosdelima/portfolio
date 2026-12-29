@@ -11,6 +11,9 @@
   } @else if (loadedSkillCategories().length === 0) {
     <app-skills-empty-state />
   } @else {
-    <app-skill-category-list [skillCategories]="loadedSkillCategories()" />
+    <app-skill-category-list
+      [skillCategories]="loadedSkillCategories()"
+      [employerSkills]="employerSkills()"
+    />
   }
 </section>

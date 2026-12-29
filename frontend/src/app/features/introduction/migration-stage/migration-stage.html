@@ -1,0 +1,51 @@
+<figure class="migration-stage">
+  <div class="migration-stage-runtimes">
+    <button
+      type="button"
+      class="migration-stage-runtime migration-stage-legacy"
+      [attr.aria-pressed]="migratedLineCount() === 0"
+      (click)="migrateTo(legacyPercentage)"
+    >
+      .NET Core 3.1
+    </button>
+    <button
+      type="button"
+      class="migration-stage-runtime migration-stage-modern"
+      [attr.aria-pressed]="migratedLineCount() === migrationLines.length"
+      (click)="migrateTo(fullyMigratedPercentage)"
+    >
+      .NET 10
+    </button>
+  </div>
+
+  <ol class="migration-stage-code" translate="no">
+    @for (migrationLine of migrationLines; track $index) {
+      <li class="migration-line" [class.migration-line-migrated]="$index < migratedLineCount()">
+        <code class="migration-line-legacy" [attr.aria-hidden]="$index < migratedLineCount()">{{
+          migrationLine.legacy
+        }}</code>
+        <code class="migration-line-modern" [attr.aria-hidden]="$index >= migratedLineCount()">{{
+          migrationLine.modern
+        }}</code>
+      </li>
+    }
+  </ol>
+
+  <div class="migration-stage-control">
+    <label for="migration-progress">{{ 'intro.migrationLabel' | translate }}</label>
+    <input
+      id="migration-progress"
+      type="range"
+      min="0"
+      max="100"
+      [value]="migratedPercentage()"
+      (input)="migrateManually($event)"
+    />
+    <span class="migration-stage-count">{{
+      'intro.migrationCount'
+        | translate: { count: migratedLineCount(), total: migrationLines.length }
+    }}</span>
+  </div>
+
+  <figcaption class="migration-stage-note">{{ 'intro.migrationNote' | translate }}</figcaption>
+</figure>

@@ -33,7 +33,11 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "node_modules/@fontsource-variable/archivo/wdth.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-400.css",
+              "src/styles.scss"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "static"
           },

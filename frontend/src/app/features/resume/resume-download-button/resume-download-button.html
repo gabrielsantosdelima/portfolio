@@ -1,6 +1,7 @@
 <button
   type="button"
   class="resume-download-button"
+  appMagnetic
   [disabled]="isDownloadInProgress()"
   [attr.aria-busy]="isDownloadInProgress()"
   (click)="requestDownload()"
@@ -10,8 +11,17 @@
     <span>{{ 'resume.preparing' | translate }}</span>
   } @else {
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="resume-download-icon">
-      <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16" />
+      @if (isCelebrating()) {
+        <path d="m4 12.5 5.2 5.2L20 6.5" />
+      } @else {
+        <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16" />
+      }
     </svg>
     <span>{{ 'resume.download' | translate }}</span>
   }
 </button>
+<span class="resume-download-sparks" aria-hidden="true">
+  @for (sparkIndex of sparkIndexes; track sparkIndex) {
+    <span class="resume-download-spark"></span>
+  }
+</span>

@@ -1,27 +1,13 @@
 import { Skill } from './models/skill';
-import { sortSkillsWithIconsFirstThenByName } from './skill-ordering';
+import { sortSkillsByName } from './skill-ordering';
 
 function namesOf(skills: readonly Skill[]): string[] {
   return skills.map((skill) => skill.name);
 }
 
-describe('sortSkillsWithIconsFirstThenByName', () => {
-  it('puts skills with an icon before skills without one, regardless of the alphabet', () => {
-    const sortedSkills = sortSkillsWithIconsFirstThenByName(
-      [
-        { name: 'Agile', iconIdentifier: 'agile' },
-        { name: 'Docker', iconIdentifier: 'docker' },
-        { name: 'Clean Architecture', iconIdentifier: 'cleanarchitecture' },
-        { name: 'Angular', iconIdentifier: 'angular' },
-      ],
-      'en-US',
-    );
-
-    expect(namesOf(sortedSkills)).toEqual(['Angular', 'Docker', 'Agile', 'Clean Architecture']);
-  });
-
-  it('sorts alphabetically inside the icon group and inside the no-icon group', () => {
-    const sortedSkills = sortSkillsWithIconsFirstThenByName(
+describe('sortSkillsByName', () => {
+  it('sorts alphabetically by name, treating every skill the same', () => {
+    const sortedSkills = sortSkillsByName(
       [
         { name: 'Redis', iconIdentifier: 'redis' },
         { name: 'Kanban', iconIdentifier: 'kanban' },
@@ -31,11 +17,11 @@ describe('sortSkillsWithIconsFirstThenByName', () => {
       'en-US',
     );
 
-    expect(namesOf(sortedSkills)).toEqual(['Azure', 'Redis', 'Code Review', 'Kanban']);
+    expect(namesOf(sortedSkills)).toEqual(['Azure', 'Code Review', 'Kanban', 'Redis']);
   });
 
   it('ignores case and accents when comparing names', () => {
-    const sortedSkills = sortSkillsWithIconsFirstThenByName(
+    const sortedSkills = sortSkillsByName(
       [
         { name: 'zeta', iconIdentifier: 'none-1' },
         { name: 'Álgebra', iconIdentifier: 'none-2' },
@@ -49,7 +35,7 @@ describe('sortSkillsWithIconsFirstThenByName', () => {
   });
 
   it('keeps the original relative order of names that compare as equal', () => {
-    const sortedSkills = sortSkillsWithIconsFirstThenByName(
+    const sortedSkills = sortSkillsByName(
       [
         { name: 'Resume', iconIdentifier: 'none-1' },
         { name: 'résumé', iconIdentifier: 'none-2' },
@@ -71,8 +57,8 @@ describe('sortSkillsWithIconsFirstThenByName', () => {
       { name: 'Zebra', iconIdentifier: 'none-2' },
     ];
 
-    expect(namesOf(sortSkillsWithIconsFirstThenByName(skillsToSort, 'en-US'))).toEqual(['Ärende', 'Zebra']);
-    expect(namesOf(sortSkillsWithIconsFirstThenByName(skillsToSort, 'sv-SE'))).toEqual(['Zebra', 'Ärende']);
+    expect(namesOf(sortSkillsByName(skillsToSort, 'en-US'))).toEqual(['Ärende', 'Zebra']);
+    expect(namesOf(sortSkillsByName(skillsToSort, 'sv-SE'))).toEqual(['Zebra', 'Ärende']);
   });
 
   it('sorts the displayed name, so a translated name can change the order between languages', () => {
@@ -85,11 +71,11 @@ describe('sortSkillsWithIconsFirstThenByName', () => {
       { name: 'Programação em Par', iconIdentifier: 'none-2' },
     ];
 
-    expect(namesOf(sortSkillsWithIconsFirstThenByName(englishNames, 'en-US'))).toEqual([
+    expect(namesOf(sortSkillsByName(englishNames, 'en-US'))).toEqual([
       'Code Review',
       'Pair Programming',
     ]);
-    expect(namesOf(sortSkillsWithIconsFirstThenByName(portugueseNames, 'pt-BR'))).toEqual([
+    expect(namesOf(sortSkillsByName(portugueseNames, 'pt-BR'))).toEqual([
       'Programação em Par',
       'Revisão de Código',
     ]);
@@ -101,7 +87,7 @@ describe('sortSkillsWithIconsFirstThenByName', () => {
       { name: 'A', iconIdentifier: 'docker' },
     ];
 
-    sortSkillsWithIconsFirstThenByName(originalSkills, 'en-US');
+    sortSkillsByName(originalSkills, 'en-US');
 
     expect(namesOf(originalSkills)).toEqual(['B', 'A']);
   });

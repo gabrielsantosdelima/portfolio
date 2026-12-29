@@ -1,0 +1,108 @@
+.career-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: center;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  }
+}
+
+.career-hero-statement {
+  margin: 0 0 var(--space-6);
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4.25rem);
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.career-hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+  vertical-align: top;
+}
+
+.career-hero-word {
+  display: inline-block;
+}
+
+.career-hero-summary {
+  max-width: 34rem;
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.career-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.career-hero-primary {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  border: 3px solid var(--color-accent-strong);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--color-text), var(--color-text)) left / 0 100% no-repeat
+    var(--color-accent-strong);
+  color: var(--color-on-accent);
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background-size 350ms var(--motion-easing),
+    scale 300ms var(--motion-spring),
+    rotate 300ms var(--motion-spring);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+    color: var(--color-background);
+    rotate: -2deg;
+    scale: 1.07;
+  }
+
+  &:active {
+    scale: 0.93;
+  }
+}
+
+.career-hero-secondary {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent-strong);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+  transition:
+    color 200ms ease,
+    text-decoration-thickness 200ms var(--motion-easing),
+    text-underline-offset 200ms var(--motion-easing);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 6px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-hero-primary,
+  .career-hero-secondary {
+    transition: none;
+  }
+
+  .career-hero-primary:hover,
+  .career-hero-primary:focus-visible,
+  .career-hero-primary:active {
+    rotate: none;
+    scale: none;
+  }
+}

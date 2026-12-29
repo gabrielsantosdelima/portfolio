@@ -30,6 +30,7 @@ describe('SkillsPage', () => {
   function renderSkillsPage(): ComponentFixture<SkillsPage> {
     const skillsPageFixture = TestBed.createComponent(SkillsPage);
     TestBed.tick();
+    httpTestingController.expectOne(`${TEST_API_BASE_URL}/resume/employer-skills`).flush([]);
     return skillsPageFixture;
   }
 

@@ -5,7 +5,8 @@
     (themeService.effectiveTheme() === 'dark' ? 'theme.switchToLight' : 'theme.switchToDark')
       | translate
   "
-  (click)="themeService.toggleTheme()"
+  appMagnetic
+  (click)="toggleThemeFrom($event)"
 >
   @if (themeService.effectiveTheme() === 'dark') {
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="theme-toggle-icon">

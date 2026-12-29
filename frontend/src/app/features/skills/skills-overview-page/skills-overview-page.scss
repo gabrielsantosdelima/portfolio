@@ -3,7 +3,7 @@
   gap: var(--space-6);
   max-width: var(--layout-content-max-width);
   margin: 0 auto;
-  padding: 0 var(--space-4) var(--space-16);
+  padding: 0 var(--space-6) var(--space-16);
 
   @media (min-width: 64rem) {
     grid-template-columns: minmax(0, 1fr) 20rem;
@@ -13,10 +13,10 @@
 }
 
 .skills-overview-curated {
-  margin-inline: calc(var(--space-4) * -1);
+  margin-inline: calc(var(--space-6) * -1);
 
   @media (min-width: 64rem) {
-    margin-inline: 0;
+    margin-inline: calc(var(--space-6) * -1) 0;
   }
 }
 

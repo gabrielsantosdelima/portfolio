@@ -1,58 +1,89 @@
 .experience-timeline {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-16);
 }
 
 .experience-group-title {
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-8);
   font-size: var(--font-size-heading-2);
 }
 
-.experience-entry-list {
+.experience-track {
   position: relative;
+}
+
+.experience-track-line,
+.experience-track-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--color-border);
+}
+
+.experience-track-progress {
+  width: 6px;
+  background: var(--color-accent-strong);
+  transform-origin: top;
+}
+
+.experience-entry-list {
   margin: 0;
-  padding: 0 0 0 var(--space-6);
+  padding: 0 0 0 var(--space-8);
   list-style: none;
-  border-left: 1px solid var(--color-border);
 }
 
 .experience-entry {
-  position: relative;
-  padding-bottom: var(--space-8);
-  max-width: var(--layout-reading-max-width);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-12);
+  align-content: start;
+  padding-bottom: var(--space-12);
 
   &:last-child {
     padding-bottom: 0;
   }
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0.45rem;
-    left: calc(var(--space-6) * -1 - 0.3125rem);
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 2px solid var(--color-accent-strong);
-    border-radius: var(--radius-pill);
-    background: var(--color-background);
+  > * {
+    max-width: var(--layout-reading-max-width);
+  }
+
+  @media (min-width: 56rem) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+
+    > * {
+      grid-column: 2;
+    }
+
+    .experience-entry-period {
+      position: sticky;
+      top: 5.5rem;
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      align-self: start;
+    }
   }
 }
 
 .experience-entry-period {
   margin: 0 0 var(--space-1);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
   font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .experience-entry-title {
   margin: 0;
-  font-size: var(--font-size-heading-3);
+  font-size: var(--font-size-heading-2);
+  line-height: 1.25;
 }
 
 .experience-entry-organization {
   margin: 0 0 var(--space-3);
-  font-weight: 600;
+  color: var(--color-accent-strong);
+  font-weight: 650;
 }
 
 .experience-entry-location {
@@ -61,11 +92,15 @@
 }
 
 .experience-entry-summary {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-3);
 }
 
 .experience-entry-highlights {
   margin: 0;
   padding-left: var(--space-4);
   color: var(--color-text-muted);
+
+  li {
+    margin-bottom: var(--space-2);
+  }
 }

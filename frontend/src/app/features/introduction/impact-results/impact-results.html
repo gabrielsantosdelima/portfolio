@@ -1,0 +1,51 @@
+@if (hasHighlights()) {
+  <ul
+    class="impact-list"
+    [class.impact-list-with-flagship]="volumeHighlight()"
+    [attr.aria-label]="'intro.resultsLabel' | translate"
+  >
+    @if (volumeHighlight(); as flagship) {
+      <li class="impact-item impact-item-flagship">
+        <div class="impact-card">
+          <p class="impact-value">
+            {{ 'intro.millions' | translate: { count: flagship.millionsOfDailyTransactions } }}
+          </p>
+          <p class="impact-flagship-title">{{ 'intro.dailyCardTransactions' | translate }}</p>
+          <div class="impact-flagship-statements" lang="en">
+            @for (statement of flagship.statements; track statement) {
+              <p>{{ statement }}</p>
+            }
+          </div>
+          <p class="impact-organization">{{ flagship.organization }}</p>
+        </div>
+      </li>
+    }
+    @for (resumeHighlight of improvementHighlights(); track resumeHighlight.organization) {
+      <li class="impact-item">
+        <div class="impact-card">
+          @if (resumeHighlight.beforeMilliseconds !== null) {
+            <p class="impact-value">{{ resumeHighlight.afterMilliseconds }} ms</p>
+            <p class="impact-comparison">
+              {{
+                'intro.fromMilliseconds'
+                  | translate: { before: resumeHighlight.beforeMilliseconds }
+              }}
+            </p>
+          } @else {
+            <p class="impact-value">{{ resumeHighlight.improvementPercentage }}%</p>
+            <p class="impact-comparison">{{ 'intro.lessPercentage' | translate }}</p>
+          }
+          <span class="impact-bar" aria-hidden="true">
+            <span
+              class="impact-bar-after"
+              [style.transform]="'scaleX(' + remainingShare(resumeHighlight) + ')'"
+            ></span>
+          </span>
+          <p class="impact-organization">{{ resumeHighlight.organization }}</p>
+          <p class="impact-statement" lang="en">{{ resumeHighlight.statement }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+  <p class="impact-source">{{ 'intro.resultsSource' | translate }}</p>
+}

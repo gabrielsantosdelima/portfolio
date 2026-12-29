@@ -55,9 +55,7 @@ test.describe('skills listing', () => {
     ]);
   });
 
-  test('orders skills with icons first, then the rest alphabetically, in English and Portuguese', async ({
-    page,
-  }) => {
+  test('orders skills alphabetically in English and Portuguese', async ({ page }) => {
     await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
       fulfillWithSkillCategories(route, [
         {
@@ -72,7 +70,7 @@ test.describe('skills listing', () => {
         },
       ]),
     );
-    const expectedOrder = ['Azure', 'Redis', 'Álgebra', 'Kanban', 'Scrum'];
+    const expectedOrder = ['Álgebra', 'Azure', 'Kanban', 'Redis', 'Scrum'];
     const practicesSkills = page.getByRole('region', { name: 'Practices' }).getByRole('listitem');
 
     await openSkillsPage(page);
@@ -82,6 +80,70 @@ test.describe('skills listing', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
     await expect(practicesSkills).toHaveText(expectedOrder);
+  });
+
+  test('places each category on a block of its own color', async ({ page }) => {
+    await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
+      fulfillWithSkillCategories(route, STUBBED_SKILL_CATEGORIES),
+    );
+
+    await openSkillsPage(page);
+
+    const readBlockColor = (category: string) =>
+      page
+        .getByRole('region', { name: category })
+        .evaluate((block) => getComputedStyle(block).backgroundColor);
+    expect(await readBlockColor('Backend')).not.toBe(await readBlockColor('Frontend'));
+  });
+
+  test('labels the backend subgroups in English and Portuguese', async ({ page }) => {
+    await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
+      fulfillWithSkillCategories(route, [
+        {
+          category: 'Backend',
+          skills: [
+            { name: 'C#', iconIdentifier: 'csharp', subcategory: '.NET' },
+            { name: 'CQRS', iconIdentifier: 'cqrs', subcategory: 'Architecture' },
+            { name: 'RabbitMQ', iconIdentifier: 'rabbitmq', subcategory: 'Messaging' },
+          ],
+        },
+      ]),
+    );
+    const subgroupHeadings = page.getByRole('region', { name: 'Backend' }).getByRole('heading', { level: 3 });
+
+    await openSkillsPage(page);
+    await expect(subgroupHeadings).toHaveText(['.NET', 'Architecture', 'Messaging']);
+
+    await page.getByRole('button', { name: 'Português (Brasil)' }).click();
+
+    await expect(subgroupHeadings).toHaveText(['.NET', 'Arquitetura', 'Mensageria']);
+  });
+
+  test('brings forward the skills used at the chosen employer', async ({ page }) => {
+    await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
+      fulfillWithSkillCategories(route, STUBBED_SKILL_CATEGORIES),
+    );
+    await page.route('**/api/resume/employer-skills', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([{ organization: 'Acme', skillNames: ['C#'] }]),
+      }),
+    );
+    await openSkillsPage(page);
+    const backendSkills = page.getByRole('region', { name: 'Backend' }).getByRole('listitem');
+    await expect(backendSkills).toHaveText(['ASP.NET Core', 'C#']);
+
+    await page.getByRole('button', { name: 'Acme' }).click();
+
+    await expect(backendSkills).toHaveText(['C#', 'ASP.NET Core']);
+    await expect(page.getByRole('button', { name: 'C#' })).toHaveAttribute('aria-current', 'true');
+    await expect(page.getByText('1 of these used at Acme')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'ASP.NET Core' })).toHaveCSS('opacity', '0.65');
+
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+
+    await expect(backendSkills).toHaveText(['ASP.NET Core', 'C#']);
   });
 
   test('shows loading skeletons until the skills arrive', async ({ page }) => {
@@ -136,4 +198,17 @@ test.describe('skills listing', () => {
     await expect(page.getByRole('alert')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Backend', 'Frontend']);
   });
+});
+
+test('a skill keeps reacting to hover and stays highlighted once clicked', async ({ page }) => {
+  await page.route(SKILLS_API_ROUTE_PATTERN, (route) =>
+    fulfillWithSkillCategories(route, STUBBED_SKILL_CATEGORIES),
+  );
+  await page.goto('/skills');
+  const skillButton = page.getByRole('button', { name: 'Angular' });
+
+  await skillButton.click();
+
+  await expect(skillButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(skillButton).toHaveCSS('scale', '1.14');
 });

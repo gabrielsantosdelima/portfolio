@@ -1,0 +1,141 @@
+.impact-list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 56rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &.impact-list-with-flagship {
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    }
+  }
+}
+
+.impact-item {
+  --impact-color: var(--color-section-projects);
+
+  display: grid;
+
+  &:nth-last-child(2) {
+    --impact-color: var(--color-section-certifications);
+  }
+
+  &:last-child {
+    --impact-color: var(--color-section-skills);
+  }
+
+  &:hover .impact-card {
+    translate: 0 -0.75rem;
+    rotate: -1.5deg;
+  }
+}
+
+.impact-card {
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--impact-color);
+  color: var(--color-on-accent);
+  transition:
+    translate 350ms var(--motion-spring),
+    rotate 350ms var(--motion-spring);
+
+  p {
+    margin: 0;
+  }
+}
+
+.impact-item .impact-value {
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  font-stretch: 120%;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.impact-item-flagship {
+  --impact-color: var(--color-section-projects);
+
+  @media (min-width: 56rem) {
+    grid-row: span 2;
+  }
+
+  .impact-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .impact-value {
+    font-size: clamp(3rem, 1rem + 7vw, 7rem);
+  }
+
+  .impact-organization {
+    margin-top: auto;
+    padding-top: var(--space-8);
+  }
+}
+
+.impact-item .impact-flagship-title {
+  max-width: 14em;
+  margin: var(--space-3) 0 var(--space-6);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.impact-flagship-statements {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--layout-reading-max-width);
+}
+
+.impact-comparison {
+  font-weight: 650;
+}
+
+.impact-bar {
+  display: block;
+  height: 0.75rem;
+  margin: var(--space-4) 0;
+  background: color-mix(in srgb, var(--color-on-accent) 30%, transparent);
+  overflow: hidden;
+}
+
+.impact-bar-after {
+  display: block;
+  height: 100%;
+  background: var(--color-on-accent);
+  transform-origin: left;
+}
+
+.impact-organization {
+  font-weight: 800;
+}
+
+.impact-item .impact-statement {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: 1.55;
+}
+
+.impact-source {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-card {
+    transition: none;
+  }
+
+  .impact-item:hover .impact-card {
+    translate: none;
+    rotate: none;
+  }
+}

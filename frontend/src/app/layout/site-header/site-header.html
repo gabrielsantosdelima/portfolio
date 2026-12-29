@@ -7,6 +7,7 @@
           <li>
             <a
               class="site-header-link"
+              [style.--link-color]="navigationEntry.color"
               [routerLink]="navigationEntry.path"
               routerLinkActive="site-header-link-active"
               ariaCurrentWhenActive="page"

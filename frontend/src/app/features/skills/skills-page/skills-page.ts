@@ -5,6 +5,7 @@ import {
   browserOnlyHttpResource,
   isResourceAwaitingResponse,
 } from '../../../core/http/browser-only-http-resource';
+import { EmployerSkills } from '../models/employer-skills';
 import { SkillCategory } from '../models/skill-category';
 import { SkillCategoryList } from '../skill-category-list/skill-category-list';
 import { SkillsEmptyState } from '../skills-empty-state/skills-empty-state';
@@ -23,6 +24,14 @@ export class SkillsPage {
 
   protected readonly skillsResource = browserOnlyHttpResource<readonly SkillCategory[]>(
     () => `${this.apiBaseUrl}/skills`,
+  );
+
+  private readonly employerSkillsResource = browserOnlyHttpResource<readonly EmployerSkills[]>(
+    () => `${this.apiBaseUrl}/resume/employer-skills`,
+  );
+
+  protected readonly employerSkills = computed<readonly EmployerSkills[]>(() =>
+    this.employerSkillsResource.hasValue() ? this.employerSkillsResource.value() : [],
   );
 
   protected readonly isSkillsRequestInProgress = computed(() =>

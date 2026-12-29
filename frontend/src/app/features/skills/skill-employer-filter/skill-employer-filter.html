@@ -1,0 +1,24 @@
+<div
+  class="skill-employer-filter"
+  role="group"
+  [attr.aria-label]="'skills.whereUsedLabel' | translate"
+>
+  <button
+    type="button"
+    class="skill-employer-option"
+    [attr.aria-pressed]="selectedOrganization() === null"
+    (click)="organizationSelected.emit(null)"
+  >
+    {{ 'skills.allSkills' | translate }}
+  </button>
+  @for (organization of organizations(); track organization) {
+    <button
+      type="button"
+      class="skill-employer-option"
+      [attr.aria-pressed]="selectedOrganization() === organization"
+      (click)="organizationSelected.emit(organization)"
+    >
+      {{ organization }}
+    </button>
+  }
+</div>

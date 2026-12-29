@@ -12,6 +12,10 @@ interface NavigationEntry {
   readonly requiresArticles?: boolean;
 }
 
+function withSectionColor(navigationEntry: NavigationEntry) {
+  return { ...navigationEntry, color: `var(--color-section-${navigationEntry.path.slice(1)})` };
+}
+
 const ALL_NAVIGATION_ENTRIES: readonly NavigationEntry[] = [
   { labelKey: 'navigation.projects', path: '/projects' },
   { labelKey: 'navigation.skills', path: '/skills' },
@@ -36,6 +40,6 @@ export class SiteHeader {
     ALL_NAVIGATION_ENTRIES.filter(
       (navigationEntry) =>
         !navigationEntry.requiresArticles || this.articlesAvailability.areArticlesAvailable(),
-    ),
+    ).map(withSectionColor),
   );
 }

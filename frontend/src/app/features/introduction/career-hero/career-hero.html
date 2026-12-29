@@ -1,0 +1,19 @@
+<section class="career-hero" [attr.aria-label]="'intro.label' | translate">
+  <div class="career-hero-pitch">
+    <p class="career-hero-statement">
+      @for (statementWord of statementWords(); track $index) {
+        <span class="career-hero-word-mask"
+          ><span class="career-hero-word">{{ statementWord }}</span></span
+        >{{ ' ' }}
+      }
+    </p>
+    <p class="career-hero-summary">{{ 'intro.summary' | translate }}</p>
+    <p class="career-hero-actions">
+      <a class="career-hero-primary" appMagnetic routerLink="/contact">{{ 'intro.getInTouch' | translate }}</a>
+      <a class="career-hero-secondary" routerLink="/experience">{{
+        'intro.seeExperience' | translate
+      }}</a>
+    </p>
+  </div>
+  <app-migration-stage />
+</section>

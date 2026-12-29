@@ -4,8 +4,8 @@ export const PROJECTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./projects-page/projects-page').then(
-        (projectsPageModule) => projectsPageModule.ProjectsPage,
+      import('./projects-landing-page/projects-landing-page').then(
+        (projectsLandingPageModule) => projectsLandingPageModule.ProjectsLandingPage,
       ),
   },
   {

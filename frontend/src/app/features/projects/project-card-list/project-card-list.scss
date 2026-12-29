@@ -1,28 +1,24 @@
 .project-card-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-4);
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--color-border);
   list-style: none;
 }
 
 .project-card-list-item {
   display: flex;
+  border-top: 2px solid var(--color-border);
+  background: linear-gradient(var(--color-accent-subtle), var(--color-accent-subtle)) left / 0 100%
+    no-repeat;
+  transition: background-size 450ms var(--motion-easing);
+
+  &:hover,
+  &:focus-within {
+    background-size: 100% 100%;
+  }
 }
 
 .project-card-detail-link {
-  font-weight: 600;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-  transition: background-size var(--motion-duration-quick) var(--motion-easing);
-
-  &:hover,
-  &:focus-visible {
-    background-size: 100% 1px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
+  font-weight: 650;
 }

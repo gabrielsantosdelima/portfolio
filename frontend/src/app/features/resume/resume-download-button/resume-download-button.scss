@@ -1,72 +1,125 @@
+:host {
+  position: relative;
+  display: inline-block;
+}
+
 .resume-download-button {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
+  gap: var(--space-3);
+  padding: 1.25rem 2.75rem;
   border: none;
   border-radius: var(--radius-pill);
-  background: var(--color-accent-strong);
-  color: var(--color-on-accent);
+  background: linear-gradient(#0b0a1a, #0b0a1a) left bottom / 100% 0 no-repeat
+    var(--color-on-accent);
+  color: var(--color-accent-strong);
   font: inherit;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-stretch: 115%;
+  font-weight: 800;
   cursor: pointer;
   transition:
-    transform 180ms ease,
-    opacity 180ms ease;
+    background-size 350ms var(--motion-easing),
+    color 250ms ease,
+    scale 250ms var(--motion-spring);
 
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background-size: 100% 100%;
+    color: #ffffff;
+    scale: 1.06;
+
+    .resume-download-icon {
+      animation: resume-download-drop 700ms var(--motion-easing) infinite;
+    }
   }
 
   &:active:not(:disabled) {
-    transform: translateY(0) scale(0.97);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
-    outline-offset: 2px;
+    scale: 0.92;
   }
 
   &:disabled {
-    opacity: 0.7;
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent 0 12px,
+        color-mix(in srgb, var(--color-accent-strong) 28%, transparent) 12px 24px
+      )
+      var(--color-on-accent);
     cursor: progress;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:hover:not(:disabled),
-    &:active:not(:disabled) {
-      transform: none;
-    }
+    animation: resume-download-stripes 900ms linear infinite;
   }
 }
 
 .resume-download-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.75rem;
+  height: 1.75rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .resume-download-spinner {
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid currentColor;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid currentColor;
   border-top-color: transparent;
   border-radius: 50%;
   animation: resume-download-spin 800ms linear infinite;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 2.4s;
-  }
+.resume-download-sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.resume-download-spark {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: -0.375rem;
+  border-radius: 50%;
+  background: var(--color-on-accent);
+  opacity: 0;
 }
 
 @keyframes resume-download-spin {
   to {
-    transform: rotate(360deg);
+    rotate: 360deg;
+  }
+}
+
+@keyframes resume-download-drop {
+  50% {
+    translate: 0 5px;
+  }
+}
+
+@keyframes resume-download-stripes {
+  to {
+    background-position: 34px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-download-button {
+    transition: none;
+    animation: none;
+
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      scale: none;
+    }
+
+    .resume-download-icon {
+      animation: none !important;
+    }
+  }
+
+  .resume-download-spinner {
+    animation-duration: 2.4s;
   }
 }

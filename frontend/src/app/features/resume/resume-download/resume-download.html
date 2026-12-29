@@ -1,6 +1,7 @@
 <div class="resume-download">
   <app-resume-download-button
     [isDownloadInProgress]="isResumeDownloadInProgress()"
+    [hasDownloadFailed]="hasResumeDownloadFailed()"
     (downloadRequested)="downloadResume()"
   />
   @if (hasResumeDownloadFailed()) {

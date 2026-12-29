@@ -4,7 +4,10 @@
       <h2 class="experience-group-title" [id]="'experience-group-' + group.kind">
         {{ group.headingKey | translate }}
       </h2>
-      <ol class="experience-entry-list">
+      <div class="experience-track">
+        <span class="experience-track-line" aria-hidden="true"></span>
+        <span class="experience-track-progress" aria-hidden="true"></span>
+        <ol class="experience-entry-list">
         @for (entry of group.entries; track entry.title + entry.organization + entry.startDate) {
           <li class="experience-entry">
             <p class="experience-entry-period">
@@ -38,6 +41,7 @@
           </li>
         }
       </ol>
+      </div>
     </section>
   }
 </div>

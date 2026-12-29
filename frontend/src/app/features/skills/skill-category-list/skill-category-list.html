@@ -1,24 +1,56 @@
+@if (organizations().length > 0) {
+  <app-skill-employer-filter
+    [organizations]="organizations()"
+    [selectedOrganization]="selectedOrganization()"
+    (organizationSelected)="showSkillsUsedAt($event)"
+  />
+  <p class="skill-usage-summary" aria-live="polite">
+    @if (usedSkillNames()) {
+      {{
+        'skills.usedAtSummary'
+          | translate: { count: usedSkillCount(), organization: selectedOrganization() ?? '' }
+      }}
+    }
+  </p>
+}
 <div class="skill-category-list">
   @for (skillCategory of orderedSkillCategories(); track skillCategory.category) {
     <section
       class="skill-category"
+      [class.skill-category-wide]="skillCategory.isWide"
+      [style.--category-color]="resolveCategoryColor($index)"
       [attr.aria-labelledby]="'skill-category-' + skillCategory.category"
     >
       <h2 class="skill-category-title" [id]="'skill-category-' + skillCategory.category">
         {{ skillCategory.category }}
       </h2>
-      <ul class="skill-list">
-        @for (skill of skillCategory.skills; track skill.name) {
-          <li class="skill-item">
-            @if (resolveIconPath(skill.iconIdentifier); as iconPath) {
-              <span class="skill-icon" aria-hidden="true" [attr.data-icon]="skill.iconIdentifier">
-                <img class="skill-icon-image" [src]="iconPath" alt="" width="24" height="24" loading="lazy" />
-              </span>
+      <div class="skill-groups">
+        @for (skillGroup of skillCategory.groups; track skillGroup.subcategory) {
+          <div class="skill-group">
+            @if (skillGroup.subcategory; as subcategory) {
+              <h3 class="skill-group-title">{{ translateSubcategory(subcategory) }}</h3>
             }
-            <span class="skill-name">{{ skill.name }}</span>
-          </li>
+            <ul class="skill-list">
+              @for (skill of skillGroup.skills; track skill.name) {
+                <li
+                  class="skill-item"
+                  [class.skill-item-unused]="usedSkillNames() && !usedSkillNames()?.has(skill.name)"
+                >
+                  <button
+                    type="button"
+                    class="skill-chip"
+                    [attr.aria-pressed]="pinnedSkillNames().has(skill.name)"
+                    [attr.aria-current]="usedSkillNames()?.has(skill.name) ? 'true' : null"
+                    (click)="toggleSkillPin(skill.name, $event)"
+                  >
+                    <span class="skill-name">{{ skill.name }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
         }
-      </ul>
+      </div>
     </section>
   }
 </div>
