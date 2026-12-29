@@ -18,7 +18,22 @@ public static class AboutEndpoints
             .WithName("GetAboutProfile")
             .WithSummary("Returns the short bio and photo reference from the versioned data file; lang=pt selects the Portuguese file when present.");
 
+        aboutGroup.MapGet("photo", GetProfilePhotoAsync)
+            .WithName("GetProfilePhoto")
+            .WithSummary("Returns the uploaded profile photo, when there is one.");
+
         return endpoints;
+    }
+
+    private static async Task<Results<FileStreamHttpResult, ProblemHttpResult>> GetProfilePhotoAsync(
+        GetProfilePhotoUseCase getProfilePhotoUseCase,
+        CancellationToken cancellationToken)
+    {
+        var getPhotoResult = await getProfilePhotoUseCase.ExecuteAsync(cancellationToken);
+
+        return getPhotoResult.Match<Results<FileStreamHttpResult, ProblemHttpResult>>(
+            photo => TypedResults.File(photo.Content, photo.ContentType, lastModified: photo.ModifiedAt),
+            failureError => failureError.ToProblemHttpResult());
     }
 
     private static async Task<Results<Ok<AboutProfileDto>, ProblemHttpResult>> GetAboutProfileAsync(

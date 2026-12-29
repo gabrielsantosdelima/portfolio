@@ -21,12 +21,13 @@
       "organization": "Banco do Brasil S.A.",
       "location": "Brasilia, Brazil (Hybrid)",
       "startDate": "2024-06-01",
-      "endDate": "2026-04-01",
-      "summary": "Delivered .NET applications supporting agribusiness operations and optimized mission-critical mainframe systems, working across both the modern internal stack and the legacy COBOL/DB2 core.",
+      "endDate": "2026-05-01",
+      "summary": "Delivered .NET applications supporting agribusiness operations while optimizing mission-critical mainframe systems with the credit card authorization team, working across both the modern internal stack and the legacy COBOL/DB2 core.",
       "highlights": [
+        "Worked on the credit card authorization system, which approves or declines every Ourocard purchase in real time at roughly 5 million transactions a day.",
+        "Focused on concurrent requests against the same card limit, duplicate authorizations from terminal retries and network timeouts, and consistent reversals during peaks like Black Friday, in a flow where any bug can charge a customer twice.",
         "Developed an internal REST API in .NET 8 (C#) with Entity Framework Core over SQL Server to consolidate agribusiness operational data, replacing batch-only reporting with near real-time dashboards for the business team.",
-        "Optimized COBOL online processes and routines, reducing processing time by 30% for high-volume transactions, and mentored junior analysts on performance tuning and legacy modernization best practices.",
-        "Facilitated the technical integration between agribusiness rules and core systems, accelerating the delivery of new features by 25% through scalable architectural solutions."
+        "Optimized COBOL online processes and routines, reducing processing time by 30% for high-volume transactions, and mentored junior analysts on performance tuning and legacy modernization best practices."
       ]
     },
     {
@@ -34,8 +35,8 @@
       "title": "Full Stack Software Engineer",
       "organization": "Ratto Software Ltda.",
       "location": "Rio de Janeiro, Brazil (Remote)",
-      "startDate": "2022-03-01",
-      "endDate": "2024-05-01",
+      "startDate": "2022-02-01",
+      "endDate": "2024-06-01",
       "summary": "Provided end-to-end solutions for Icatu Seguros S.A., one of South America's largest insurance companies, driving the modernization of its internal systems.",
       "highlights": [
         "Architected event-driven microservices with RabbitMQ and MassTransit, applying CQRS, the Outbox pattern and idempotent consumers to guarantee eventual consistency across pension and insurance domains while sustaining 80%+ test coverage.",

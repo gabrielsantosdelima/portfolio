@@ -15,6 +15,7 @@ builder.Services.AddFileSystemResumeInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileExperienceInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileCertificationInfrastructure(builder.Configuration);
 builder.Services.AddJsonFileAboutInfrastructure(builder.Configuration);
+builder.Services.AddFileSystemProfilePhotoInfrastructure(builder.Configuration);
 builder.Services.AddDevToArticlesInfrastructure(builder.Configuration);
 builder.Services.AddSmtpEmailInfrastructure(builder.Configuration);
 builder.Services.AddContactRateLimiting(builder.Configuration);

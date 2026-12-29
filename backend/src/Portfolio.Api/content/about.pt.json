@@ -1,11 +1,11 @@
 {
   "version": 1,
   "name": "Gabriel Lima",
-  "headline": "Engenheiro de Software",
+  "headline": "Engenheiro de Software Sênior",
   "location": "Manaus, Brasil",
   "bioParagraphs": [
-    "Sou engenheiro de software e tenho mais de cinco anos de experiência construindo sistemas distribuídos em .NET para os setores bancário, de seguros e industrial, onde confiabilidade e precisão são requisitos básicos. Sou especializado em microsserviços orientados a eventos com .NET 10 e C#, aplicando CQRS, Domain-Driven Design e Clean Architecture, e entrego na Azure e na AWS com serviços containerizados e pipelines de CI/CD automatizados. Também uso IA na forma como desenvolvo software, com desenvolvimento orientado a especificações (spec-driven development) e programação com agentes e subagentes.",
-    "Atualmente estou no Institute of Technology SiDi, em Manaus, migrando o GTC, uma plataforma corporativa da Compal Electronics, de aplicações legadas em .NET Core e Angular para .NET 10 e React. Fora do trabalho, estou desenvolvendo o Cadence, um app de acompanhamento de estudo de piano em .NET 10 e React, publicado na AWS. Tenho facilidade para conectar ambientes mainframe COBOL/DB2 a arquiteturas .NET prontas para a nuvem, e busco oportunidades como Senior .NET/AI Engineer em toda a América Latina."
+    "Sou engenheiro de software sênior, com mais de cinco anos em .NET e C#, e o que mais me importa é o produto onde o código vai parar, principalmente em meios de pagamento. No Banco do Brasil trabalhei na autorização de cartões de crédito, o sistema que aprova ou recusa em tempo real cada compra com Ourocard, cerca de 5 milhões de transações por dia. Para quem está no caixa, a resposta precisa vir na hora e a cobrança nunca pode sair em dobro. Trabalhei no que coloca isso em risco: compras simultâneas sobre o mesmo limite do cartão, autorizações duplicadas por reenvio do terminal ou timeout de rede e estornos que precisam continuar consistentes em dias como a Black Friday.",
+    "Desde maio de 2026 estou no Institute of Technology SiDi, em Manaus, migrando a GTC, plataforma da Compal Electronics, para o .NET 10. O tempo médio de resposta em pico caiu de 630 ms para 180 ms. Na Ratto Software, construí funcionalidades de previdência e seguros para a Icatu Seguros com microsserviços orientados a eventos em RabbitMQ e MassTransit, padrão Outbox e consumidores idempotentes, com deploy no Azure pelo Azure DevOps. As funcionalidades de previdência passaram a ser entregues 40% mais rápido. Desenvolvo com agentes de IA seguindo spec-driven development, com Claude Code e GitHub Copilot. Busco uma vaga como Senior .NET/AI Engineer em toda a América Latina, inclusive em times internacionais. Meu inglês é C1."
   ],
   "photoPath": "/images/gabriel-lima-portrait.jpg",
   "photoAltText": "Retrato de Gabriel Lima, do peito para cima, de blusa escura contra um fundo cinza."

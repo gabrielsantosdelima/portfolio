@@ -115,6 +115,18 @@ public static class InfrastructureServiceCollectionExtensions
         return services;
     }
 
+    public static IServiceCollection AddFileSystemProfilePhotoInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<ProfilePhotoOptions>()
+            .Bind(configuration.GetSection(ProfilePhotoOptions.ConfigurationSectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<IProfilePhotoStorage, FileSystemProfilePhotoStorage>();
+
+        return services;
+    }
+
     public static IServiceCollection AddDevToArticlesInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<DevToOptions>()
@@ -141,6 +153,7 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
 
         services.AddSingleton<IResumeFileStorage, FileSystemResumeStorage>();
+        services.AddSingleton<IResumeTextReader, PdfResumeTextReader>();
 
         return services;
     }

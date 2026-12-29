@@ -21,9 +21,12 @@ public static class ApplicationServiceCollectionExtensions
         services.AddTransient<ListExperienceTimelineUseCase>();
         services.AddTransient<ListCertificationsUseCase>();
         services.AddTransient<GetAboutProfileUseCase>();
+        services.AddTransient<GetProfilePhotoUseCase>();
         services.AddTransient<ListLatestArticlesUseCase>();
         services.AddTransient<ListSkillsGroupedByCategoryUseCase>();
         services.AddTransient<DownloadCurrentResumeUseCase>();
+        services.AddTransient<ListResumeHighlightsUseCase>();
+        services.AddTransient<ListEmployerSkillsUseCase>();
         services.AddTransient<SendContactMessageUseCase>();
 
         return services;

@@ -21,12 +21,13 @@
       "organization": "Banco do Brasil S.A.",
       "location": "Brasília, Brasil (híbrido)",
       "startDate": "2024-06-01",
-      "endDate": "2026-04-01",
-      "summary": "Entreguei aplicações .NET que apoiam as operações do agronegócio e otimizei sistemas críticos de mainframe, atuando tanto na stack interna moderna quanto no núcleo legado em COBOL/DB2.",
+      "endDate": "2026-05-01",
+      "summary": "Entreguei aplicações .NET para operações do agronegócio e otimizei sistemas mainframe críticos com o time de autorização de cartão de crédito, atuando tanto na stack interna moderna quanto no core legado em COBOL/DB2.",
       "highlights": [
+        "Atuei no sistema de autorização de cartão de crédito, que aprova ou recusa em tempo real cada compra Ourocard, com cerca de 5 milhões de transações por dia.",
+        "Foquei em requisições concorrentes sobre o mesmo limite de cartão, autorizações duplicadas por retentativas de terminal e timeouts de rede, e estornos consistentes em picos como a Black Friday, num fluxo em que qualquer bug pode cobrar o cliente duas vezes.",
         "Desenvolvi uma API REST interna em .NET 8 (C#), com Entity Framework Core sobre SQL Server, para consolidar os dados operacionais do agronegócio, substituindo relatórios exclusivamente em lote por dashboards quase em tempo real para a área de negócio.",
-        "Otimizei processos e rotinas online em COBOL, reduzindo em 30% o tempo de processamento de transações de alto volume, e orientei analistas juniores em ajuste de desempenho e boas práticas de modernização de sistemas legados.",
-        "Facilitei a integração técnica entre as regras do agronegócio e os sistemas centrais, acelerando em 25% a entrega de novas funcionalidades com soluções arquiteturais escaláveis."
+        "Otimizei processos e rotinas online em COBOL, reduzindo em 30% o tempo de processamento de transações de alto volume, e orientei analistas juniores em ajuste de desempenho e boas práticas de modernização de sistemas legados."
       ]
     },
     {
@@ -34,8 +35,8 @@
       "title": "Engenheiro de Software Full Stack",
       "organization": "Ratto Software Ltda.",
       "location": "Rio de Janeiro, Brasil (remoto)",
-      "startDate": "2022-03-01",
-      "endDate": "2024-05-01",
+      "startDate": "2022-02-01",
+      "endDate": "2024-06-01",
       "summary": "Entreguei soluções de ponta a ponta para a Icatu Seguros S.A., uma das maiores seguradoras da América do Sul, conduzindo a modernização de seus sistemas internos.",
       "highlights": [
         "Projetei microsserviços orientados a eventos com RabbitMQ e MassTransit, aplicando CQRS, o padrão Outbox e consumidores idempotentes para garantir a consistência eventual entre os domínios de previdência e seguros, mantendo mais de 80% de cobertura de testes.",

@@ -21,6 +21,7 @@ public sealed class AboutEndpointTests : IAsyncDisposable
         {
             webHostBuilder.UseSetting("GitHub:Username", "octocat");
             webHostBuilder.UseSetting("About:FilePath", AboutFilePath);
+            webHostBuilder.UseSetting("Photo:FilePath", Path.Combine(dataDirectoryPath, "missing.jpg"));
         });
     }
 
@@ -55,7 +56,9 @@ public sealed class AboutEndpointTests : IAsyncDisposable
     public async Task GetAbout_WithShippedDataFile_ReturnsProfileWithPhotoAltText()
     {
         using var shippedDataFactory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder
+                .UseSetting("GitHub:Username", "octocat")
+                .UseSetting("Photo:FilePath", Path.Combine(dataDirectoryPath, "missing.jpg")));
         using var httpClient = shippedDataFactory.CreateClient();
 
         var profile = await httpClient.GetFromJsonAsync<JsonElement>(AboutEndpointPath, TestContext.Current.CancellationToken);
@@ -65,8 +68,8 @@ public sealed class AboutEndpointTests : IAsyncDisposable
     }
 
     [Theory]
-    [InlineData("en", "Software Engineer", "Manaus, Brazil", "spec-driven development", "Senior .NET/AI Engineer across LATAM")]
-    [InlineData("pt", "Engenheiro de Software", "Manaus, Brasil", "spec-driven development", "Senior .NET/AI Engineer em toda a América Latina")]
+    [InlineData("en", "Senior Software Engineer", "Manaus, Brazil", "spec-driven development", "Senior .NET/AI Engineer across LATAM")]
+    [InlineData("pt", "Engenheiro de Software Sênior", "Manaus, Brasil", "spec-driven development", "Senior .NET/AI Engineer em toda a América Latina")]
     public async Task GetAbout_WithShippedDataFiles_ReturnsTheRealHeadlineLocationAndPortrait(
         string language,
         string expectedHeadline,
@@ -75,7 +78,9 @@ public sealed class AboutEndpointTests : IAsyncDisposable
         string expectedOpportunity)
     {
         using var shippedDataFactory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+            .WithWebHostBuilder(webHostBuilder => webHostBuilder
+                .UseSetting("GitHub:Username", "octocat")
+                .UseSetting("Photo:FilePath", Path.Combine(dataDirectoryPath, "missing.jpg")));
         using var httpClient = shippedDataFactory.CreateClient();
 
         var profileJson = await httpClient.GetStringAsync($"{AboutEndpointPath}?lang={language}", TestContext.Current.CancellationToken);

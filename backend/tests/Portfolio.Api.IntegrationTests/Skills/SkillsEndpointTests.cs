@@ -11,7 +11,9 @@ public sealed class SkillsEndpointTests : IAsyncDisposable
     private const string SkillsEndpointPath = "/api/skills";
 
     private readonly WebApplicationFactory<Program> webApplicationFactory = new WebApplicationFactory<Program>()
-        .WithWebHostBuilder(webHostBuilder => webHostBuilder.UseSetting("GitHub:Username", "octocat"));
+        .WithWebHostBuilder(webHostBuilder => webHostBuilder
+            .UseSetting("GitHub:Username", "octocat")
+            .UseSetting("Resume:FilePath", Path.Combine(Path.GetTempPath(), $"missing-resume-{Guid.NewGuid():N}.pdf")));
 
     [Fact]
     public async Task GetSkills_ReturnsConfiguredSkillsGroupedByCategory()

@@ -19,7 +19,7 @@ public sealed class GetAboutProfileUseCaseTests
             "/images/me.jpg",
             "Gabriel smiling")));
 
-        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog).ExecuteAsync(TestContext.Current.CancellationToken);
+        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog, Substitute.For<IProfilePhotoStorage>()).ExecuteAsync(TestContext.Current.CancellationToken);
 
         var profile = getProfileResult.Value;
         profile.Name.ShouldBe("Gabriel Lima");
@@ -36,7 +36,7 @@ public sealed class GetAboutProfileUseCaseTests
         aboutProfileCatalog.GetProfileAsync(Arg.Any<CancellationToken>())
             .Returns(Result<AboutProfile>.Failure(AboutErrors.AboutDataUnavailable));
 
-        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog).ExecuteAsync(TestContext.Current.CancellationToken);
+        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog, Substitute.For<IProfilePhotoStorage>()).ExecuteAsync(TestContext.Current.CancellationToken);
 
         getProfileResult.Error.ShouldBe(AboutErrors.AboutDataUnavailable);
     }

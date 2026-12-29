@@ -11,6 +11,7 @@ public sealed class ConfiguredSkillCatalog(IOptions<SkillsOptions> skillsOptions
         .. skillsOptions.Value.Items.Select(skillEntry => new Skill(
             skillEntry.Name,
             skillEntry.Category,
-            skillEntry.IconIdentifier)),
+            skillEntry.IconIdentifier,
+            skillEntry.Subcategory)),
     ];
 }

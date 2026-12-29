@@ -1,13 +1,16 @@
 using Portfolio.Application.Common;
+using Portfolio.Application.Resume;
 using Portfolio.Domain.Skills;
 
 namespace Portfolio.Application.Skills;
 
-public sealed class ListSkillsGroupedByCategoryUseCase(ISkillCatalog skillCatalog)
+public sealed class ListSkillsGroupedByCategoryUseCase(ISkillCatalog skillCatalog, IResumeTextReader resumeTextReader)
 {
-    public Result<IReadOnlyList<SkillCategoryDto>> Execute()
+    public async Task<Result<IReadOnlyList<SkillCategoryDto>>> ExecuteAsync(CancellationToken cancellationToken)
     {
-        var skillCategories = GroupSkillsByCategoryPreservingCatalogOrder(skillCatalog.ListAllSkills());
+        var resumeText = await resumeTextReader.ReadCurrentResumeTextAsync(cancellationToken);
+        var skills = ResumeSkillResolver.ResolveSkills(resumeText, skillCatalog.ListAllSkills());
+        var skillCategories = GroupSkillsByCategoryPreservingCatalogOrder(skills);
 
         return Result<IReadOnlyList<SkillCategoryDto>>.Success(skillCategories);
     }

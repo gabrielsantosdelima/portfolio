@@ -11,6 +11,7 @@ services:
       FrontendCors__AllowedOrigins__0: "${FRONTEND_ORIGIN:-http://localhost:8080}"
       GitHub__AccessToken: "${GITHUB_ACCESS_TOKEN:-}"
       Resume__FilePath: "/data/resume/resume.pdf"
+      Photo__FilePath: "/data/resume/portrait.jpg"
       Contact__Smtp__Host: "${SMTP_HOST:-}"
       Contact__Smtp__Port: "${SMTP_PORT:-587}"
       Contact__Smtp__Username: "${SMTP_USERNAME:-}"

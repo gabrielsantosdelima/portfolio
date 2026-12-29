@@ -12,9 +12,9 @@ public static class SkillEndpoints
     {
         var skillsGroup = endpoints.MapGroup(SkillsRoutePrefix).WithTags("Skills");
 
-        skillsGroup.MapGet(string.Empty, ListSkillsGroupedByCategory)
+        skillsGroup.MapGet(string.Empty, ListSkillsGroupedByCategoryAsync)
             .WithName("ListSkillsGroupedByCategory")
-            .WithSummary("Lists the configured skills grouped by category, in configured order.");
+            .WithSummary("Lists the skills of the current resume grouped by category, or every configured skill without one.");
 
         skillsGroup.MapGet("languages", ListLanguageUsageAsync)
             .WithName("ListLanguageUsage")
@@ -34,10 +34,11 @@ public static class SkillEndpoints
             failureError => failureError.ToProblemHttpResult());
     }
 
-    private static Results<Ok<IReadOnlyList<SkillCategoryDto>>, ProblemHttpResult> ListSkillsGroupedByCategory(
-        ListSkillsGroupedByCategoryUseCase listSkillsGroupedByCategoryUseCase)
+    private static async Task<Results<Ok<IReadOnlyList<SkillCategoryDto>>, ProblemHttpResult>> ListSkillsGroupedByCategoryAsync(
+        ListSkillsGroupedByCategoryUseCase listSkillsGroupedByCategoryUseCase,
+        CancellationToken cancellationToken)
     {
-        var listSkillsResult = listSkillsGroupedByCategoryUseCase.Execute();
+        var listSkillsResult = await listSkillsGroupedByCategoryUseCase.ExecuteAsync(cancellationToken);
 
         return listSkillsResult.Match<Results<Ok<IReadOnlyList<SkillCategoryDto>>, ProblemHttpResult>>(
             skillCategories => TypedResults.Ok(skillCategories),

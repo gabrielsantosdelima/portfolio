@@ -26,6 +26,20 @@ public sealed class ConfiguredSkillCatalogTests
     }
 
     [Fact]
+    public void ListAllSkills_ReadsTheOptionalSubcategory()
+    {
+        using var serviceProvider = BuildServiceProvider(
+            ("Skills:Items:0:Name", "RabbitMQ"),
+            ("Skills:Items:0:Category", "Backend"),
+            ("Skills:Items:0:IconIdentifier", "rabbitmq"),
+            ("Skills:Items:0:Subcategory", "Messaging"));
+
+        var skills = serviceProvider.GetRequiredService<ISkillCatalog>().ListAllSkills();
+
+        skills.ShouldBe([new Skill("RabbitMQ", "Backend", "rabbitmq", "Messaging")]);
+    }
+
+    [Fact]
     public void ListAllSkills_WithoutConfiguredSkills_ReturnsEmptyList()
     {
         using var serviceProvider = BuildServiceProvider();

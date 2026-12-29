@@ -1,11 +1,11 @@
 {
   "version": 1,
   "name": "Gabriel Lima",
-  "headline": "Software Engineer",
+  "headline": "Senior Software Engineer",
   "location": "Manaus, Brazil",
   "bioParagraphs": [
-    "I'm a software engineer with over five years of experience building distributed .NET systems for banking, insurance and manufacturing, where reliability and precision are the baseline. I specialize in event-driven microservices with .NET 10 and C#, using CQRS, Domain-Driven Design and Clean Architecture, and I deliver on Azure and AWS with containerized services and automated CI/CD pipelines. I also use AI in how I build software, through spec-driven development and programming with agents and subagents.",
-    "Right now I'm at the Institute of Technology SiDi in Manaus, moving GTC, an enterprise platform for Compal Electronics, from legacy .NET Core and Angular to .NET 10 and React. Outside work, I'm building Cadence, a piano practice tracker in .NET 10 and React, deployed to AWS. I'm comfortable bridging mainframe COBOL/DB2 environments with cloud-ready .NET architectures, and I'm looking for opportunities as a Senior .NET/AI Engineer across LATAM."
+    "I'm a senior software engineer with more than five years in .NET and C#, and I care most about the product the code ends up in, especially in payments. At Banco do Brasil I worked on credit card authorization, the system that approves or declines every Ourocard purchase in real time, about 5 million transactions a day. For the person at the checkout, the answer has to come right away and they must never be charged twice. I worked on what puts that at risk: concurrent purchases against the same card limit, duplicate authorizations after terminal retries or network timeouts, and reversals that have to stay consistent on days like Black Friday.",
+    "Since May 2026 I've been at the Institute of Technology SiDi in Manaus, moving GTC, Compal Electronics' platform, to .NET 10. Average response time under peak load dropped from 630 ms to 180 ms. At Ratto Software I built pension and insurance features for Icatu Seguros with event-driven microservices on RabbitMQ and MassTransit, the Outbox pattern and idempotent consumers, deployed to Azure through Azure DevOps. Pension features shipped 40% faster. I build with AI agents through spec-driven development, using Claude Code and GitHub Copilot. I'm looking for a role as a Senior .NET/AI Engineer across LATAM, international teams included. My English is C1."
   ],
   "photoPath": "/images/gabriel-lima-portrait.jpg",
   "photoAltText": "Portrait of Gabriel Lima, head and shoulders, wearing a dark sweater against a grey background."

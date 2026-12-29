@@ -16,7 +16,37 @@ public static class ResumeEndpoints
             .WithName("DownloadCurrentResume")
             .WithSummary("Downloads the current resume PDF as an attachment.");
 
+        resumeGroup.MapGet("employer-skills", ListEmployerSkillsAsync)
+            .WithName("ListEmployerSkills")
+            .WithSummary("Lists the configured skills the resume mentions under each employer.");
+
+        resumeGroup.MapGet("highlights", ListResumeHighlightsAsync)
+            .WithName("ListResumeHighlights")
+            .WithSummary("Lists the measurable results found in the current resume PDF.");
+
         return endpoints;
+    }
+
+    private static async Task<Results<Ok<IReadOnlyList<EmployerSkillsDto>>, ProblemHttpResult>> ListEmployerSkillsAsync(
+        ListEmployerSkillsUseCase listEmployerSkillsUseCase,
+        CancellationToken cancellationToken)
+    {
+        var listEmployerSkillsResult = await listEmployerSkillsUseCase.ExecuteAsync(cancellationToken);
+
+        return listEmployerSkillsResult.Match<Results<Ok<IReadOnlyList<EmployerSkillsDto>>, ProblemHttpResult>>(
+            employerSkills => TypedResults.Ok(employerSkills),
+            failureError => failureError.ToProblemHttpResult());
+    }
+
+    private static async Task<Results<Ok<ResumeHighlightsDto>, ProblemHttpResult>> ListResumeHighlightsAsync(
+        ListResumeHighlightsUseCase listResumeHighlightsUseCase,
+        CancellationToken cancellationToken)
+    {
+        var listHighlightsResult = await listResumeHighlightsUseCase.ExecuteAsync(cancellationToken);
+
+        return listHighlightsResult.Match<Results<Ok<ResumeHighlightsDto>, ProblemHttpResult>>(
+            resumeHighlights => TypedResults.Ok(resumeHighlights),
+            failureError => failureError.ToProblemHttpResult());
     }
 
     private static async Task<Results<FileStreamHttpResult, ProblemHttpResult>> DownloadCurrentResumeAsync(

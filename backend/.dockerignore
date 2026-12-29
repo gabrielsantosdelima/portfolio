@@ -11,7 +11,8 @@ Dockerfile
 .dockerignore
 **/appsettings.*.local.json
 **/appsettings.Development.json
-**/resume-storage/*.pdf
+**/resume-storage/*
+!**/resume-storage/.gitkeep
 **/*.user
 **/.env
 **/.env.*

@@ -21,4 +21,6 @@ public sealed class SkillOptionsEntry
 
     [Required(AllowEmptyStrings = false)]
     public string IconIdentifier { get; init; } = string.Empty;
+
+    public string? Subcategory { get; init; }
 }

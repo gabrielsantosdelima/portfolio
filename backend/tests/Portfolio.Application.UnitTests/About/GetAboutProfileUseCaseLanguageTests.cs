@@ -13,7 +13,7 @@ public sealed class GetAboutProfileUseCaseLanguageTests
         aboutProfileCatalog.GetProfileAsync(Arg.Any<CancellationToken>(), ContentLanguage.Portuguese)
             .Returns(Result<AboutProfile>.Success(new AboutProfile("Gabriel Lima", "Desenvolvedor", null, ["Olá"], "/images/me.jpg", "Foto")));
 
-        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog)
+        var getProfileResult = await new GetAboutProfileUseCase(aboutProfileCatalog, Substitute.For<IProfilePhotoStorage>())
             .ExecuteAsync(TestContext.Current.CancellationToken, ContentLanguage.Portuguese);
 
         getProfileResult.Value.Headline.ShouldBe("Desenvolvedor");

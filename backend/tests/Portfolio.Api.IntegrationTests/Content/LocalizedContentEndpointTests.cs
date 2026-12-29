@@ -87,7 +87,7 @@ public sealed class LocalizedContentEndpointTests : IAsyncDisposable
 
         var aboutProfile = await httpClient.GetFromJsonAsync<JsonElement>("/api/about?lang=pt", TestContext.Current.CancellationToken);
 
-        aboutProfile.GetProperty("headline").GetString().ShouldBe("Engenheiro de Software");
+        aboutProfile.GetProperty("headline").GetString().ShouldBe("Engenheiro de Software Sênior");
     }
 
     public async ValueTask DisposeAsync()
